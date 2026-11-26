@@ -12,7 +12,7 @@ const copy = {
     back: "Нүүр хуудас",
     tag: "Захиалга",
     title: "Аялал захиалах",
-    desc: "Доорх маягтыг бөглөж илгээнэ үү. Бид имэйл болон KakaoTalk-оор урьдчилгаа төлбөрийн мэдээллийг илгээнэ.",
+    desc: "Доорх маягтыг бөглөж илгээнэ үү. Бид имэйлээр урьдчилгаа төлбөрийн мэдээллийг илгээнэ.",
   },
   ko: {
     back: "홈으로",
@@ -24,13 +24,13 @@ const copy = {
     back: "Back to home",
     tag: "Booking",
     title: "Book a tour",
-    desc: "Complete the form below. We will send deposit payment details by email and KakaoTalk.",
+    desc: "Complete the form below. We will send deposit payment details by email.",
   },
   ja: {
     back: "ホームに戻る",
     tag: "予約",
     title: "ツアーを予約する",
-    desc: "下記のフォームにご記入ください。予約金のお支払い情報をメールとKakaoTalkでお送りします。",
+    desc: "下記のフォームにご記入ください。予約金のお支払い情報をメールでお送りします。",
   },
 } as const;
 

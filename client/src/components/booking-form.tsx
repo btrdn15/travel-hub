@@ -74,7 +74,7 @@ const labels = {
     pricingNote: "Энэ аяллын үнийг бид танд имэйлээр илгээнэ.",
     successTitle: "Захиалга амжилттай илгээгдлээ",
     successDesc:
-      "Бид таны имэйл болон KakaoTalk руу урьдчилгаа төлбөрийн мэдээллийг илгээнэ. Доорх данс руу шилжүүлнэ үү.",
+      "Бид таны имэйл рүү урьдчилгаа төлбөрийн мэдээллийг илгээнэ. Доорх данс руу шилжүүлнэ үү.",
     emailNotSent:
       "Имэйл автоматаар илгээгдсэнгүй. Доорх мэдээллийг хадгалж, бидэнтэй шууд холбогдоорой.",
     bookingNo: "Захиалгын дугаар",
@@ -136,7 +136,7 @@ const labels = {
     pricingNote: "Pricing for this tour will be sent to you by email.",
     successTitle: "Booking submitted successfully",
     successDesc:
-      "We will send deposit payment details by email and KakaoTalk. Please transfer to the account below.",
+      "We will send deposit payment details by email. Please transfer to the account below.",
     emailNotSent:
       "Email was not sent automatically. Save the details below and contact us directly.",
     bookingNo: "Booking number",
@@ -167,7 +167,7 @@ const labels = {
     pricingNote: "このツアーの料金はメールでご案内いたします。",
     successTitle: "予約が正常に送信されました",
     successDesc:
-      "予約金のお支払い情報をメールとKakaoTalkでお送りします。下記の口座へお振込みください。",
+      "予約金のお支払い情報をメールでお送りします。下記の口座へお振込みください。",
     emailNotSent:
       "メールが自動送信されませんでした。下記の情報を保存のうえ、直接お問い合わせください。",
     bookingNo: "予約番号",
@@ -395,10 +395,6 @@ export function BookingForm({ defaultTourSlug, compact }: Props) {
           <Input {...register("phone")} type="tel" className={inputClass} />
         </FormField>
       </div>
-
-      <FormField label={L.kakaoId} error={errors.kakaoId}>
-        <Input {...register("kakaoId")} className={inputClass} />
-      </FormField>
 
       <FormField label={L.email} error={errors.email}>
         <Input {...register("email")} type="email" className={inputClass} />

@@ -9,7 +9,8 @@
  */
 
 export type SiteLang = "en" | "ko" | "mn" | "ja";
-export const SITE_LANGS: readonly SiteLang[] = ["en", "ko", "mn", "ja"] as const;
+/** Сайтад нээлттэй хэлүүд. Монгол хэлийг 2026-11-26-нд хассан: /mn/… → /en/… (shared/site-routes.ts); "mn" текстүүд өгөгдөлд үлдэнэ. */
+export const SITE_LANGS: readonly SiteLang[] = ["en", "ko", "ja"] as const;
 export const DEFAULT_LANG: SiteLang = "en";
 
 export type L10n = Record<SiteLang, string>;

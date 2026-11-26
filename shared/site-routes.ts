@@ -83,6 +83,14 @@ export function resolveLegacyRedirect(pathname: string, search = ""): string | n
   const query = mapLegacyTourQuery(search);
   const lang = DEFAULT_LANG;
 
+  // Монгол хэл хасагдсан (2026-11-26): /mn, /mn/… → англи хувилбар (хуучин холбоос, хадгалсан хаяг).
+  const mn = /^\/mn(\/.*)?$/.exec(path);
+  if (mn) {
+    const en = `/en${mn[1] && mn[1] !== "/" ? mn[1] : "/"}`;
+    // Хуучин slug, /book бол шууд эцсийн хаяг руу (давхар 301 биш).
+    return resolveLegacyRedirect(en, search) ?? `${en}${query}`;
+  }
+
   if (path === "/book") return `${localizedPath(lang, "contact")}${query}`;
   if (path === "/gallery") return `${localizedPath(lang, "gallery")}${query}`;
   if (path === "/comic") return `${localizedPath(lang, "comic")}${query}`;

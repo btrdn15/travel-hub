@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Instagram, Mail, MessageCircle, X } from "lucide-react";
-import kakaotalkLogo from "@assets/kakaotalk_logo.png";
 
 /**
- * URL-уудыг client/.env-ээр дарж бичиж болно: VITE_KAKAO_URL, VITE_FACEBOOK_URL, …
+ * URL-уудыг client/.env-ээр дарж бичиж болно: VITE_INSTAGRAM_URL, VITE_FACEBOOK_URL, VITE_CONTACT_EMAIL.
+ * KakaoTalk холбоосыг 2026-11-26-нд хассан.
  */
 const emailHref = (() => {
   const raw = import.meta.env.VITE_CONTACT_EMAIL?.toString().trim();
@@ -13,9 +13,6 @@ const emailHref = (() => {
 })();
 
 const SOCIAL = {
-  kakao:
-    import.meta.env.VITE_KAKAO_URL?.toString().trim() ||
-    "https://open.kakao.com/o/sdqKo4Bi",
   instagram:
     import.meta.env.VITE_INSTAGRAM_URL?.toString().trim() ||
     "https://www.instagram.com/olonnurtravel/",
@@ -49,22 +46,6 @@ export function FloatingSocialLinks() {
     >
       {open ? (
         <div className="floating-social-panel pointer-events-auto flex flex-col items-end gap-2 sm:gap-3">
-          <a
-            href={SOCIAL.kakao}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${iconBtn} overflow-hidden rounded-xl ring-2 ring-black/10 sm:rounded-2xl`}
-            aria-label="KakaoTalk"
-          >
-            <img
-              src={kakaotalkLogo}
-              alt=""
-              className="h-full w-full object-cover"
-              width={56}
-              height={56}
-              decoding="async"
-            />
-          </a>
           <a
             href={SOCIAL.instagram}
             target="_blank"
