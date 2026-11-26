@@ -60,8 +60,11 @@ export type SiteNavbarProps = {
   backLink?: { href: string; label: string };
 };
 
-/** Баримтын MENU: Home | Tours | 2027 Departures | About Us | Travel Information | FAQ | Contact */
-const MENU: PageKey[] = ["home", "tours", "departures", "about", "travelInfo", "faq", "contact"];
+/**
+ * Баримтын MENU: Home | Tours | 2027 Departures | About Us | Travel Information | FAQ | Contact
+ * + Gallery (хуучин сайтын цэснээс буцааж нэмсэн — эзний хүсэлтээр)
+ */
+const MENU: PageKey[] = ["home", "tours", "departures", "about", "travelInfo", "faq", "gallery", "contact"];
 
 export function SiteNavbar({ backLink }: SiteNavbarProps) {
   const { lang } = useLang();
@@ -124,7 +127,7 @@ export function SiteNavbar({ backLink }: SiteNavbarProps) {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-4 whitespace-nowrap xl:flex 2xl:gap-6" aria-label="Main">
           {MENU.map((page) => {
             const active = isActive(page);
             const style = { color: active ? brand.gold : brand.forest };
