@@ -80,6 +80,7 @@ import freshwaterFishingHeroHd from "@assets/freshwater-fishing-hero-1920.jpg";
 import freshwaterFishingHeroWebp from "@assets/freshwater-fishing-hero-1920.webp";
 import winterHuntingHero from "@assets/winter-hunting-hero.png";
 import tourPlaceholder from "@assets/tour-placeholder.svg";
+import winterFishingHero from "@assets/01_winter_camp_sunrise.png";
 
 // ─── Баримтын нийтлэг мөрүүд ─────────────────────────────────────────────
 
@@ -534,7 +535,7 @@ export const tours: Tour[] = [
         ja: "4日間 / 3泊 · 1〜6名 · 12月〜2月",
       },
       // TODO(content: real winter ice fishing photo)
-      image: tourPlaceholder,
+      image: winterFishingHero,
     },
     overview: {
       duration: { mn: "4 өдөр / 3 шөнө", ko: "3박 4일", en: "4 days / 3 nights", ja: "4日間 / 3泊" },
