@@ -1,60 +1,61 @@
-import nomadic01 from "@assets/gallery/nomadic/nomadic-01.png";
-import nomadic02 from "@assets/gallery/nomadic/nomadic-02.png";
-import nomadic03 from "@assets/gallery/nomadic/nomadic-03.png";
-import nomadic04 from "@assets/gallery/nomadic/nomadic-04.png";
-import nomadic05 from "@assets/gallery/nomadic/nomadic-05.png";
-import nomadic06 from "@assets/gallery/nomadic/nomadic-06.png";
-import nomadic07 from "@assets/gallery/nomadic/nomadic-07.png";
-import nomadic08 from "@assets/gallery/nomadic/nomadic-08.png";
-import nomadic09 from "@assets/gallery/nomadic/nomadic-09.png";
-import nomadic10 from "@assets/gallery/nomadic/nomadic-10.png";
-import nomadic12 from "@assets/gallery/nomadic/nomadic-12.png";
-import nomadic13 from "@assets/gallery/nomadic/nomadic-13.png";
-import nomadic14 from "@assets/gallery/nomadic/nomadic-14.png";
-import nomadic15 from "@assets/gallery/nomadic/nomadic-15.png";
-import nomadic16 from "@assets/gallery/nomadic/nomadic-16.png";
-import nomadic17 from "@assets/gallery/nomadic/nomadic-17.png";
+/**
+ * Gallery-ийн зургууд — attached_assets/gallery/<хавтас>/ доторх файлуудыг автоматаар уншина.
+ *
+ * Шинэ зураг нэмэх: тухайн хавтсанд (birds, nomadic, Winter) хуулахад л хангалттай.
+ *   - gallery-order.json-д байхгүй (шинээр нэмсэн) зургууд хамгийн ДЭЭР гарна.
+ *   - Зургийг вэбэд тохирох хэмжээтэй (урт тал ~1600px, 1 MB-аас бага) JPG болгож хийнэ үү.
+ *     40 MB-ийн эх файлууд сайтыг удаашруулна.
+ *
+ * Хасагдсан шувууны зургууд: attached_assets/gallery-archive/birds/ (сайтад гарахгүй).
+ */
+import galleryOrder from "./gallery-order.json";
 
 export type GalleryImage = {
   src: string;
   alt: string;
 };
 
-const birdModules = import.meta.glob("@assets/gallery/birds/birds-*.jpg", {
+export type GalleryCategoryId = "birds" | "nomadic" | "nature" | "winter";
+
+type GlobMap = Record<string, string>;
+
+const birdModules = import.meta.glob("@assets/gallery/birds/*.{jpg,jpeg,png,webp}", {
   eager: true,
   import: "default",
-}) as Record<string, string>;
+}) as GlobMap;
 
-const birds: GalleryImage[] = Object.keys(birdModules)
-  .sort()
-  .map((path, index) => ({
-    src: birdModules[path],
-    alt: `Шувуудын ${index + 1}`,
-  }));
+const nomadicModules = import.meta.glob("@assets/gallery/nomadic/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+}) as GlobMap;
 
-export const GALLERY_IMAGES: Record<string, GalleryImage[]> = {
-  birds,
-  nomadic: [
-    { src: nomadic01, alt: "Нүүдэлчин ахуй 1" },
-    { src: nomadic02, alt: "Нүүдэлчин ахуй 2" },
-    { src: nomadic03, alt: "Нүүдэлчин ахуй 3" },
-    { src: nomadic04, alt: "Нүүдэлчин ахуй 4" },
-    { src: nomadic05, alt: "Нүүдэлчин ахуй 5" },
-    { src: nomadic06, alt: "Нүүдэлчин ахуй 6" },
-    { src: nomadic07, alt: "Нүүдэлчин ахуй 7" },
-    { src: nomadic08, alt: "Нүүдэлчин ахуй 8" },
-    { src: nomadic09, alt: "Нүүдэлчин ахуй 9" },
-    { src: nomadic10, alt: "Нүүдэлчин ахуй 10" },
-    { src: nomadic12, alt: "Нүүдэлчин ахуй 12" },
-    { src: nomadic13, alt: "Нүүдэлчин ахуй 13" },
-    { src: nomadic14, alt: "Нүүдэлчин ахуй 14" },
-    { src: nomadic15, alt: "Нүүдэлчин ахуй 15" },
-    { src: nomadic16, alt: "Нүүдэлчин ахуй 16" },
-    { src: nomadic17, alt: "Нүүдэлчин ахуй 17" },
-  ],
+const winterModules = import.meta.glob("@assets/gallery/Winter/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+}) as GlobMap;
+
+const fileName = (path: string) => path.split("/").pop() ?? path;
+
+/**
+ * Дараалал: gallery-order.json-д байхгүй (шинэ) зургууд эхэнд (нэрээр),
+ * дараа нь json-д бичсэн дарааллаар (хамгийн сүүлд нэмсэн нь эхэнд).
+ */
+function ordered(modules: GlobMap, known: readonly string[], altPrefix: string): GalleryImage[] {
+  const byName = new Map(Object.entries(modules).map(([path, src]) => [fileName(path), src]));
+  const knownSet = new Set(known);
+  const fresh = Array.from(byName.keys()).filter((n) => !knownSet.has(n)).sort();
+  const names = [...fresh, ...known.filter((n) => byName.has(n))];
+  return names.map((name, i) => ({ src: byName.get(name)!, alt: `${altPrefix} ${i + 1}` }));
+}
+
+export const GALLERY_IMAGES: Record<GalleryCategoryId, GalleryImage[]> = {
+  birds: ordered(birdModules, galleryOrder.birds, "Шувуудын"),
+  nomadic: ordered(nomadicModules, galleryOrder.nomadic, "Нүүдэлчин ахуй"),
+  // Nature хавтасны зургуудыг анхнаасаа (2026-09) харуулаагүй — хэвээр үлдээв
   nature: [],
+  winter: ordered(winterModules, galleryOrder.Winter, "Өвөл"),
 };
 
 export function getGalleryImages(categoryId: string): GalleryImage[] {
-  return GALLERY_IMAGES[categoryId] ?? [];
+  return GALLERY_IMAGES[categoryId as GalleryCategoryId] ?? [];
 }

@@ -71,16 +71,13 @@ export default function GalleryPage() {
             <section id={activeCategory.id} className="mx-auto w-full max-w-md sm:max-w-lg">
               <div className="flex flex-col gap-3 sm:gap-4" aria-label={activeCategory.title}>
                 {images.map((image, index) => (
-                  <div
-                    key={`${activeCategory.id}-${index}`}
-                    className="aspect-[3/4] w-full overflow-hidden"
-                  >
+                  <div key={`${activeCategory.id}-${index}`} className="w-full overflow-hidden">
                     <img
                       src={image.src}
                       alt={image.alt}
                       loading={index < 3 ? "eager" : "lazy"}
                       decoding="async"
-                      className="h-full w-full object-cover object-center"
+                      className="h-auto w-full"
                     />
                   </div>
                 ))}

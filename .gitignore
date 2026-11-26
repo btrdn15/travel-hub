@@ -15,3 +15,6 @@ homebrew/
 
 # Дотоод баримт бичиг (commit хийхгүй)
 docs/
+
+# Gallery-ийн эх (том хэмжээтэй) зургууд — вэбэд хөрвүүлсэн хувилбар нь attached_assets/gallery/ дотор
+attached_assets/gallery-originals/

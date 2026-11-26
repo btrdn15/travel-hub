@@ -15,7 +15,7 @@ export const CONTACT = {
   websiteUrl: "https://www.olonnuurtravel.mn",
 } as const;
 
-type GalleryCategoryId = "birds" | "nomadic" | "nature";
+import type { GalleryCategoryId } from "@/data/gallery-images";
 type ComicEpisodeId = "episode-01" | "episode-02" | "episode-03" | "episode-04";
 
 export type WebsiteCopy = {
@@ -39,6 +39,7 @@ export const websiteContent: Record<Lang, WebsiteCopy> = {
       { id: "birds", title: "Шувуудын" },
       { id: "nomadic", title: "Нүүдэлчин ахуй" },
       { id: "nature", title: "Байгалийн" },
+      { id: "winter", title: "Өвөл" },
     ],
     comicTitle: "Комик",
     comicEpisodes: EPISODES,
@@ -49,6 +50,7 @@ export const websiteContent: Record<Lang, WebsiteCopy> = {
       { id: "birds", title: "조류" },
       { id: "nomadic", title: "유목민 생활" },
       { id: "nature", title: "자연" },
+      { id: "winter", title: "겨울" },
     ],
     comicTitle: "코믹",
     comicEpisodes: EPISODES,
@@ -59,6 +61,7 @@ export const websiteContent: Record<Lang, WebsiteCopy> = {
       { id: "birds", title: "Birds" },
       { id: "nomadic", title: "Nomadic Life" },
       { id: "nature", title: "Nature" },
+      { id: "winter", title: "Winter" },
     ],
     comicTitle: "Comic",
     comicEpisodes: EPISODES,
@@ -69,6 +72,7 @@ export const websiteContent: Record<Lang, WebsiteCopy> = {
       { id: "birds", title: "野鳥" },
       { id: "nomadic", title: "遊牧生活" },
       { id: "nature", title: "自然" },
+      { id: "winter", title: "冬" },
     ],
     comicTitle: "コミック",
     comicEpisodes: EPISODES,
