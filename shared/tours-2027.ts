@@ -20,6 +20,7 @@ export type TourSlug =
   | "winter-ice-fishing"
   | "wildlife-photography"
   | "nomadic-culture"
+  | "horseback-nomadic"
   | "winter-hunting";
 
 /** inquiry = үнийн тооцоолуур + хүсэлт; info_only = зөвхөн мэдээллийн хүсэлт (үнэ, төлбөр байхгүй) */
@@ -166,6 +167,32 @@ export const TOURS_2027: readonly TourCatalogEntry[] = [
     },
     pricesUsd: { 1: 1990, 2: 1190, 3: 890, 4: 750, 5: 690, 6: 650 },
     airportTransferIncluded: true,
+  },
+  {
+    // Эх сурвалж: "Mongolian Horseback & Nomadic Life Experience" баримт (2026-11-29).
+    // Нисэх буудлын тосолт багцад ороогүй (UB-аас хөдөлж UB-д буцна).
+    slug: "horseback-nomadic",
+    status: "inquiry",
+    name: {
+      en: "Mongolian Horseback & Nomadic Life Experience",
+      ko: "몽골 승마 & 유목 생활 체험",
+      mn: "Морин аялал ба нүүдэлчдийн ахуй",
+      ja: "モンゴル乗馬＆遊牧生活体験",
+    },
+    days: 5,
+    nights: 4,
+    minPeople: 4,
+    maxPeople: 6,
+    seasons: ["summer"],
+    tagline: {
+      en: "June–September 2027",
+      ko: "2027년 6월~9월",
+      mn: "2027 оны 6–9-р сар",
+      ja: "2027年6月〜9月",
+    },
+    pricesUsd: { 4: 990, 5: 940, 6: 890 },
+    operatingMonths: [6, 7, 8, 9],
+    airportTransferIncluded: false,
   },
   {
     slug: "winter-hunting",

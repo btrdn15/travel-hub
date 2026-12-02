@@ -14,6 +14,7 @@ import {
   MapPin,
   Phone,
   Sparkles,
+  HelpCircle,
   Tent,
   Users,
   Utensils,
@@ -103,6 +104,7 @@ const labels = {
     included: "Included",
     excluded: "Not included",
     notices: "Please note",
+    faq: "Frequently asked questions",
     requestTour: "Request a Tour",
     requestInfo: "Request Information",
     ctaHint: "Send us your preferred dates and number of travelers. We reply within 24 hours.",
@@ -132,6 +134,7 @@ const labels = {
     included: "포함 사항",
     excluded: "불포함 사항",
     notices: "안내 사항",
+    faq: "자주 묻는 질문",
     requestTour: "여행 문의",
     requestInfo: "정보 문의",
     ctaHint: "희망 날짜와 인원을 보내 주세요. 24시간 이내에 답변드립니다.",
@@ -161,6 +164,7 @@ const labels = {
     included: "Багтсан",
     excluded: "Багтаагүй",
     notices: "Анхааруулга",
+    faq: "Түгээмэл асуулт",
     requestTour: "Аялал хүсэх",
     requestInfo: "Мэдээлэл хүсэх",
     ctaHint: "Хүссэн огноо, хүний тоогоо илгээнэ үү. 24 цагийн дотор хариулна.",
@@ -190,6 +194,7 @@ const labels = {
     included: "含まれるもの",
     excluded: "含まれないもの",
     notices: "ご注意",
+    faq: "よくあるご質問",
     requestTour: "ツアーを問い合わせる",
     requestInfo: "情報を問い合わせる",
     ctaHint: "ご希望の日程と人数をお送りください。24時間以内にご返信します。",
@@ -506,6 +511,23 @@ export default function TourDetailPage() {
               </div>
             )}
           </section>
+
+          {/* Аяллын FAQ (өгөгдөл байвал) */}
+          {tour.faq && tour.faq.length > 0 && (
+            <section className="border-t border-stone-200 bg-white py-12">
+              <div className="mx-auto max-w-4xl px-4 sm:px-6">
+                <SectionTitle icon={HelpCircle}>{L.faq}</SectionTitle>
+                <dl className="space-y-5">
+                  {tour.faq.map((item, idx) => (
+                    <div key={idx} className="rounded-xl border border-stone-200 bg-stone-50 p-4 sm:p-5">
+                      <dt className="mb-1.5 font-semibold text-stone-900">{t(item.q, lang)}</dt>
+                      <dd className="text-sm leading-relaxed text-stone-700">{t(item.a, lang)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          )}
 
           {/* CTA */}
           <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
