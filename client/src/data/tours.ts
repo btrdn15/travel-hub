@@ -67,6 +67,8 @@ export type Tour = {
   excluded: LocalizedString[];
   /** Анхааруулга: загасны хориг, мөсний аюулгүй байдал, wildlife not guaranteed гэх мэт */
   notices: LocalizedString[];
+  /** Аялалд хамаарах асуулт хариулт (байхгүй бол хэсэг харагдахгүй) */
+  faq?: { q: LocalizedString; a: LocalizedString }[];
 };
 
 import birdPhotographyHero from "@assets/bird-photography-hero.jpg";
@@ -81,6 +83,8 @@ import freshwaterFishingHeroWebp from "@assets/freshwater-fishing-hero-1920.webp
 import winterHuntingHero from "@assets/winter-hunting-hero.png";
 import tourPlaceholder from "@assets/tour-placeholder.svg";
 import winterFishingHero from "@assets/01_winter_camp_sunrise.png";
+import horsebackNomadicHero from "@assets/horseback-nomadic-hero.jpg";
+import horsebackNomadicHeroWebp from "@assets/horseback-nomadic-hero.webp";
 
 // ─── Баримтын нийтлэг мөрүүд ─────────────────────────────────────────────
 
@@ -629,6 +633,259 @@ export const tours: Tour[] = [
     included: [AIRPORT_TRANSFER_INCLUDED],
     excluded: [INTERNATIONAL_AIRFARE_EXCLUDED, TRAVEL_INSURANCE_REQUIRED],
     notices: [],
+  },
+
+  // ─────────────────────────────────────────────────────────────────────
+  // Mongolian Horseback & Nomadic Life Experience (2026-11-29 баримт)
+  // EN текст баримтаас. KO / MN / JA орчуулсан — мэргэжлийн хүнээр шалгуулах.
+  // Хөтөлбөр "санал болгож буй" (proposed) — 2027 огноо, эцсийн маршрут бэлтгэгдэж байна.
+  // TODO(content): жинхэнэ гэрэл зураг (одоогийнх нь сурталчилгааны постероос тайрсан).
+  // ─────────────────────────────────────────────────────────────────────
+  {
+    slug: "horseback-nomadic",
+    hero: {
+      title: {
+        en: "Mongolian Horseback & Nomadic Life Experience",
+        ko: "몽골 승마 & 유목 생활 체험",
+        mn: "Морин аялал ба нүүдэлчдийн ахуй",
+        ja: "モンゴル乗馬＆遊牧生活体験",
+      },
+      subtitle: {
+        en: "5 days / 4 nights · Small group: 4–6 guests · June–September 2027",
+        ko: "4박 5일 · 소규모 4–6명 · 2027년 6월~9월",
+        mn: "5 өдөр / 4 шөнө · Жижиг бүлэг: 4–6 хүн · 2027 оны 6–9-р сар",
+        ja: "5日間 / 4泊 · 少人数4〜6名 · 2027年6月〜9月",
+      },
+      image: horsebackNomadicHero,
+      imageWebp: horsebackNomadicHeroWebp,
+      imageObjectPosition: "center 40%",
+    },
+    overview: {
+      duration: { mn: "5 өдөр / 4 шөнө", ko: "4박 5일", en: "5 days / 4 nights", ja: "5日間 / 4泊" },
+      groupSize: { mn: "4–6 хүн", ko: "4–6명", en: "4–6 guests", ja: "4〜6名" },
+      crew: {
+        en: "English-speaking guide, driver & professional local horse guides",
+        ko: "영어 가이드, 전용 기사, 전문 현지 말 가이드",
+        mn: "Англи хэлтэй хөтөч, жолооч, орон нутгийн мэргэжлийн адуучин",
+        ja: "英語ガイド、専属ドライバー、現地のプロ乗馬ガイド",
+      },
+      route: {
+        en: "Departure & return: Ulaanbaatar · Tour language: English",
+        ko: "출발·도착: 울란바토르 · 진행 언어: 영어",
+        mn: "Улаанбаатараас хөдөлж, Улаанбаатарт буцна · Аяллын хэл: англи",
+        ja: "発着: ウランバートル · ツアー言語: 英語",
+      },
+    },
+    description: {
+      en: "Rare Mongolia. Real Experience. Discover the real Mongolia through an unforgettable five-day journey combining horseback riding, breathtaking natural landscapes, and authentic nomadic culture. Explore vast grasslands, scenic mountains, peaceful river valleys and traditional countryside; meet local herder families, enjoy traditional Mongolian cuisine, and discover the deep connection between Mongolian people, horses and nature. Our small-group approach offers a more personal and authentic experience, away from crowded tourist destinations.",
+      ko: "희귀한 몽골, 진짜 경험. 승마, 숨 막히는 자연 풍경, 진정한 유목 문화를 하나로 묶은 잊지 못할 5일 여정으로 진짜 몽골을 만나 보세요. 광활한 초원, 아름다운 산, 고요한 강 계곡과 전통적인 시골 풍경을 탐험하고, 현지 유목민 가족을 만나 전통 몽골 음식을 맛보며 몽골 사람과 말, 자연 사이의 깊은 유대를 느껴 보세요. 붐비는 관광지를 벗어난 소규모 여행으로 더욱 개인적이고 진정성 있는 경험을 제공합니다.",
+      mn: "Ховор Монгол. Жинхэнэ туршлага. Морин аялал, үзэсгэлэнт байгаль, жинхэнэ нүүдэлчин соёлыг хослуулсан мартагдашгүй 5 өдрийн аяллаар бодит Монголыг нээгээрэй. Уудам тал, сүрлэг уулс, намуухан голын хөндий, уламжлалт хөдөө нутгаар аялж, малчин айлуудтай танилцан, монгол үндэсний хоол амтлан, монгол хүн, морь, байгалийн гүн холбоог мэдрэх болно. Жижиг бүлгийн аялал нь хөл хөдөлгөөн ихтэй газраас хол, илүү хувийн, жинхэнэ туршлагыг санал болгоно.",
+      ja: "希少なモンゴル、本物の体験。乗馬、息をのむ自然、本物の遊牧文化を組み合わせた忘れられない5日間の旅で、本当のモンゴルを発見してください。広大な草原、美しい山々、静かな川の谷、伝統的な田園地帯を巡り、地元の遊牧民家族と出会い、伝統的なモンゴル料理を味わい、モンゴルの人々と馬、自然との深いつながりに触れます。混雑した観光地から離れた少人数制で、よりパーソナルで本物の体験をお届けします。",
+    },
+    accommodation: {
+      en: "Four nights in traditional Mongolian gers and countryside accommodation. Specific arrangements will be confirmed before booking.",
+      ko: "전통 몽골 게르 및 시골 숙소 4박. 구체적인 숙소는 예약 전에 확정됩니다.",
+      mn: "Уламжлалт монгол гэр болон хөдөөний байранд 4 шөнө. Тодорхой байрыг захиалгаас өмнө баталгаажуулна.",
+      ja: "伝統的なモンゴルのゲルと田園地帯の宿泊施設で4泊。具体的な手配はご予約前に確定します。",
+    },
+    days: [
+      {
+        day: 1,
+        title: {
+          en: "Journey into the Mongolian Countryside",
+          ko: "몽골 시골로의 여정",
+          mn: "Монголын хөдөө рүү аялах нь",
+          ja: "モンゴルの田園地帯へ",
+        },
+        schedule: [
+          {
+            time: "Өдөр",
+            text: {
+              en: "Depart from Ulaanbaatar and travel into the beautiful Mongolian countryside. Meet local hosts, enjoy traditional Mongolian food, and settle into your accommodation.",
+              ko: "울란바토르를 출발해 아름다운 몽골 시골로 이동합니다. 현지 호스트를 만나 전통 몽골 음식을 즐기고 숙소에 짐을 풉니다.",
+              mn: "Улаанбаатараас хөдөлж, Монголын үзэсгэлэнт хөдөө рүү аялна. Хүлээн авагч айлтай танилцаж, уламжлалт монгол хоол амтлаад байрандаа буудаллана.",
+              ja: "ウランバートルを出発し、美しいモンゴルの田園地帯へ。地元のホストと出会い、伝統的なモンゴル料理を楽しみ、宿泊先に落ち着きます。",
+            },
+          },
+        ],
+      },
+      {
+        day: 2,
+        title: {
+          en: "Discover Mongolian Horses and Nomadic Culture",
+          ko: "몽골 말과 유목 문화 알아보기",
+          mn: "Монгол адуу, нүүдлийн соёлтой танилцах",
+          ja: "モンゴルの馬と遊牧文化を知る",
+        },
+        schedule: [
+          {
+            time: "Өдөр",
+            text: {
+              en: "Meet your professional local horse guides and learn about Mongolia's traditional horse culture. Enjoy a guided horseback experience suited to your riding experience and discover the everyday life of local herder families.",
+              ko: "전문 현지 말 가이드를 만나 몽골의 전통 말 문화를 배웁니다. 승마 경험에 맞춘 가이드 승마를 즐기고 현지 유목민 가족의 일상을 체험합니다.",
+              mn: "Орон нутгийн мэргэжлийн адуучидтай танилцаж, монголчуудын уламжлалт морин соёлын талаар мэдэж авна. Морь унах туршлагад тань тохирсон хөтөчтэй морин аялал хийж, малчин айлын өдөр тутмын амьдралтай танилцана.",
+              ja: "現地のプロ乗馬ガイドと出会い、モンゴル伝統の馬文化を学びます。乗馬経験に合わせたガイド付き乗馬を楽しみ、地元の遊牧民家族の日常に触れます。",
+            },
+          },
+        ],
+      },
+      {
+        day: 3,
+        title: {
+          en: "Horseback Riding and Nature Exploration",
+          ko: "승마와 자연 탐험",
+          mn: "Морин аялал ба байгалийн аялал",
+          ja: "乗馬と自然探訪",
+        },
+        schedule: [
+          {
+            time: "Өдөр",
+            text: {
+              en: "Explore Mongolia's scenic countryside through a guided horseback journey. Discover open grasslands, mountain landscapes, and peaceful river valleys.",
+              ko: "가이드와 함께하는 승마로 몽골의 아름다운 시골을 탐험합니다. 탁 트인 초원, 산악 풍경, 고요한 강 계곡을 만납니다.",
+              mn: "Хөтөчтэй морин аяллаар Монголын үзэсгэлэнт хөдөөг аялна. Уудам тал, уулын байгаль, намуухан голын хөндийг үзнэ.",
+              ja: "ガイド付きの乗馬でモンゴルの美しい田園地帯を巡ります。開けた草原、山岳風景、静かな川の谷を発見します。",
+            },
+          },
+        ],
+      },
+      {
+        day: 4,
+        title: {
+          en: "Authentic Nomadic Life Experience",
+          ko: "진정한 유목 생활 체험",
+          mn: "Жинхэнэ нүүдэлчин ахуйн туршлага",
+          ja: "本物の遊牧生活体験",
+        },
+        schedule: [
+          {
+            time: "Өдөр",
+            text: {
+              en: "Spend time with local herder families and discover their traditions, hospitality, and everyday activities. Enjoy traditional Mongolian food, cultural experiences, photography, and time to appreciate the surrounding nature.",
+              ko: "현지 유목민 가족과 시간을 보내며 그들의 전통, 환대, 일상 활동을 체험합니다. 전통 몽골 음식, 문화 체험, 사진 촬영을 즐기고 주변 자연을 감상합니다.",
+              mn: "Малчин айлуудтай цагийг өнгөрөөж, тэдний уламжлал, зочломтгой зан, өдөр тутмын ажилтай танилцана. Уламжлалт монгол хоол, соёлын туршлага, гэрэл зураг авах, эргэн тойрны байгалиа сайхан өнгөрүүлэх цаг гарна.",
+              ja: "地元の遊牧民家族と過ごし、その伝統、おもてなし、日々の営みに触れます。伝統的なモンゴル料理、文化体験、写真撮影を楽しみ、周囲の自然をゆっくり味わいます。",
+            },
+          },
+        ],
+      },
+      {
+        day: 5,
+        title: {
+          en: "Return to Ulaanbaatar",
+          ko: "울란바토르로 귀환",
+          mn: "Улаанбаатар руу буцах",
+          ja: "ウランバートルへ帰着",
+        },
+        schedule: [
+          {
+            time: "Өдөр",
+            text: {
+              en: "Enjoy your final morning in the Mongolian countryside before returning to Ulaanbaatar with unforgettable memories of Mongolia's landscapes, horses, and nomadic culture.",
+              ko: "몽골 시골에서의 마지막 아침을 즐긴 뒤, 몽골의 풍경과 말, 유목 문화에 대한 잊지 못할 추억을 안고 울란바토르로 돌아갑니다.",
+              mn: "Хөдөөд сүүлчийн өглөөгөө өнгөрөөгөөд Монголын байгаль, адуу, нүүдлийн соёлын мартагдашгүй дурсамжтайгаар Улаанбаатар руу буцна.",
+              ja: "モンゴルの田園で最後の朝を過ごし、モンゴルの風景、馬、遊牧文化の忘れられない思い出とともにウランバートルへ戻ります。",
+            },
+          },
+        ],
+      },
+    ],
+    highlights: {
+      title: { en: "Tour highlights", ko: "여행 하이라이트", mn: "Аяллын онцлох зүйлс", ja: "ツアーのハイライト" },
+      items: [
+        { en: "Discover Mongolia's magnificent natural landscapes.", ko: "몽골의 장엄한 자연 경관을 만납니다.", mn: "Монголын сүрлэг байгалийн үзэсгэлэнг үзнэ.", ja: "モンゴルの壮大な自然風景を発見。" },
+        { en: "Experience professionally guided horseback riding.", ko: "전문 가이드와 함께하는 승마를 체험합니다.", mn: "Мэргэжлийн хөтөчтэй морь унана.", ja: "プロのガイド付き乗馬を体験。" },
+        { en: "Visit authentic Mongolian nomadic families.", ko: "진짜 몽골 유목민 가정을 방문합니다.", mn: "Жинхэнэ малчин айлд зочилно.", ja: "本物のモンゴル遊牧民の家庭を訪問。" },
+        { en: "Experience traditional Mongolian ger accommodation.", ko: "전통 몽골 게르에서 숙박합니다.", mn: "Уламжлалт монгол гэрт хонож үзнэ.", ja: "伝統的なモンゴルのゲルに宿泊。" },
+        { en: "Taste traditional Mongolian cuisine and dairy products.", ko: "전통 몽골 음식과 유제품을 맛봅니다.", mn: "Уламжлалт монгол хоол, цагаан идээ амтална.", ja: "伝統的なモンゴル料理と乳製品を味わう。" },
+        { en: "Discover Mongolian horse culture and herding traditions.", ko: "몽골의 말 문화와 목축 전통을 알아봅니다.", mn: "Монголын морин соёл, мал аж ахуйн уламжлалтай танилцана.", ja: "モンゴルの馬文化と牧畜の伝統を知る。" },
+        { en: "Enjoy beautiful mountain and river landscapes.", ko: "아름다운 산과 강의 풍경을 즐깁니다.", mn: "Уул, голын сайхан байгалийг мэдэрнэ.", ja: "美しい山と川の風景を楽しむ。" },
+        { en: "Capture memorable photographs of Mongolia's countryside.", ko: "몽골 시골의 기억에 남을 사진을 남깁니다.", mn: "Монголын хөдөөгийн дурсамжит зургийг авна.", ja: "モンゴルの田園の思い出に残る写真を撮影。" },
+        { en: "Experience authentic local hospitality.", ko: "현지인의 진정한 환대를 경험합니다.", mn: "Нутгийн иргэдийн жинхэнэ зочломтгой занг мэдэрнэ.", ja: "地元の本物のおもてなしを体験。" },
+      ],
+    },
+    logistics: [],
+    included: [
+      { en: "English-speaking tour guide", ko: "영어 가이드", mn: "Англи хэлтэй хөтөч", ja: "英語ガイド" },
+      { en: "Private transportation with driver", ko: "기사 포함 전용 차량", mn: "Жолоочтой хувийн тээвэр", ja: "ドライバー付き専用車" },
+      { en: "Fuel and ground transportation", ko: "연료 및 현지 교통", mn: "Шатахуун, газрын тээвэр", ja: "燃料および陸上交通" },
+      { en: "Mongolian horses and professional local horse guides", ko: "몽골 말 및 전문 현지 말 가이드", mn: "Монгол адуу, орон нутгийн мэргэжлийн адуучин", ja: "モンゴル馬と現地のプロ乗馬ガイド" },
+      { en: "Horseback riding equipment and safety gear", ko: "승마 장비 및 안전 장비", mn: "Морь унах хэрэгсэл, хамгаалах хэрэгсэл", ja: "乗馬用具と安全装備" },
+      { en: "Four nights of accommodation", ko: "숙박 4박", mn: "4 шөнийн байр", ja: "4泊分の宿泊" },
+      { en: "Meals and drinking water during the tour", ko: "여행 중 식사 및 식수", mn: "Аяллын үеийн хоол, ундны ус", ja: "ツアー中の食事と飲料水" },
+      { en: "Nomadic family visits and cultural experiences", ko: "유목민 가정 방문 및 문화 체험", mn: "Малчин айлд зочлох, соёлын туршлага", ja: "遊牧民家庭訪問と文化体験" },
+      { en: "Applicable entrance and activity fees", ko: "해당 입장료 및 활동비", mn: "Холбогдох орох болон үйл ажиллагааны төлбөр", ja: "該当する入場料・アクティビティ料金" },
+    ],
+    excluded: [
+      { en: "International flights", ko: "국제선 항공권", mn: "Олон улсын нислэг", ja: "国際線航空券" },
+      { en: "Mongolian visa fees, where applicable", ko: "몽골 비자 수수료(해당 시)", mn: "Монголын визийн хураамж (шаардлагатай бол)", ja: "モンゴルのビザ料金（該当する場合）" },
+      { en: "Personal travel and medical insurance", ko: "개인 여행자 및 의료 보험", mn: "Хувийн аяллын болон эрүүл мэндийн даатгал", ja: "個人の旅行保険・医療保険" },
+      { en: "Accommodation in Ulaanbaatar before and after the tour", ko: "여행 전후 울란바토르 숙박", mn: "Аяллын өмнө, дараа Улаанбаатарт байрлах зардал", ja: "ツアー前後のウランバートルでの宿泊" },
+      { en: "Alcoholic beverages", ko: "주류", mn: "Согтууруулах ундаа", ja: "アルコール飲料" },
+      { en: "Personal expenses", ko: "개인 경비", mn: "Хувийн зардал", ja: "個人的な費用" },
+      { en: "Optional activities outside the confirmed itinerary", ko: "확정 일정 외 선택 활동", mn: "Баталгаажсан хөтөлбөрөөс гадуурх нэмэлт үйл ажиллагаа", ja: "確定旅程以外のオプション活動" },
+    ],
+    notices: [
+      {
+        en: "2027 tour dates and final itineraries are currently being prepared. The itinerary above is proposed and may be adjusted.",
+        ko: "2027년 여행 일정과 최종 코스는 현재 준비 중입니다. 위 일정은 제안 일정이며 조정될 수 있습니다.",
+        mn: "2027 оны аяллын огноо, эцсийн хөтөлбөрийг одоогоор бэлтгэж байна. Дээрх хөтөлбөр санал бөгөөд өөрчлөгдөж болно.",
+        ja: "2027年のツアー日程と最終旅程は現在準備中です。上記の旅程は案であり、変更される場合があります。",
+      },
+      {
+        en: "Guests are required to have appropriate travel and medical insurance covering horseback riding activities.",
+        ko: "승마 활동을 보장하는 적절한 여행자 및 의료 보험 가입이 필수입니다.",
+        mn: "Морь унах үйл ажиллагааг хамарсан аяллын болон эрүүл мэндийн даатгалтай байх шаардлагатай.",
+        ja: "乗馬アクティビティを補償する適切な旅行保険・医療保険への加入が必須です。",
+      },
+    ],
+    faq: [
+      {
+        q: { en: "Do I need previous horseback riding experience?", ko: "승마 경험이 꼭 있어야 하나요?", mn: "Өмнө нь морь унаж байсан туршлага хэрэгтэй юу?", ja: "乗馬経験は必要ですか？" },
+        a: {
+          en: "The riding program will be adapted to guests' experience levels, subject to assessment by professional horse guides.",
+          ko: "승마 프로그램은 전문 말 가이드의 평가에 따라 참가자의 경험 수준에 맞게 조정됩니다.",
+          mn: "Мэргэжлийн адуучдын үнэлгээнд үндэслэн морин хөтөлбөрийг зочдын туршлагад тохируулна.",
+          ja: "乗馬プログラムは、プロの乗馬ガイドの判断のもと、参加者の経験レベルに合わせて調整します。",
+        },
+      },
+      {
+        q: { en: "Can I book a private tour?", ko: "단독 투어 예약이 가능한가요?", mn: "Хувийн аялал захиалж болох уу?", ja: "プライベートツアーは予約できますか？" },
+        a: {
+          en: "Customized private tours may be arranged upon request.",
+          ko: "요청 시 맞춤 단독 투어를 준비해 드릴 수 있습니다.",
+          mn: "Хүсэлтээр тусгай хувийн аялал зохион байгуулж болно.",
+          ja: "ご要望に応じてカスタマイズしたプライベートツアーを手配できます。",
+        },
+      },
+      {
+        q: { en: "What kind of accommodation is provided?", ko: "어떤 숙소가 제공되나요?", mn: "Ямар байранд хонох вэ?", ja: "どのような宿泊施設ですか？" },
+        a: {
+          en: "The proposed accommodation includes traditional Mongolian gers and countryside accommodation. Specific arrangements will be confirmed before booking.",
+          ko: "전통 몽골 게르와 시골 숙소가 제안되어 있습니다. 구체적인 숙소는 예약 전에 확정됩니다.",
+          mn: "Уламжлалт монгол гэр болон хөдөөний байр санал болгож байна. Тодорхой байрыг захиалгаас өмнө баталгаажуулна.",
+          ja: "伝統的なモンゴルのゲルと田園地帯の宿泊施設を予定しています。具体的な手配はご予約前に確定します。",
+        },
+      },
+      {
+        q: { en: "Is travel insurance required?", ko: "여행자 보험이 필수인가요?", mn: "Аяллын даатгал заавал шаардлагатай юу?", ja: "旅行保険は必須ですか？" },
+        a: {
+          en: "Guests are required to have appropriate travel and medical insurance covering horseback riding activities.",
+          ko: "승마 활동을 보장하는 적절한 여행자 및 의료 보험 가입이 필수입니다.",
+          mn: "Тийм. Морь унах үйл ажиллагааг хамарсан аяллын болон эрүүл мэндийн даатгалтай байх шаардлагатай.",
+          ja: "はい。乗馬アクティビティを補償する適切な旅行保険・医療保険への加入が必須です。",
+        },
+      },
+      {
+        q: { en: "When is the best time to visit?", ko: "언제 방문하는 것이 가장 좋나요?", mn: "Хэзээ аялахад хамгийн тохиромжтой вэ?", ja: "おすすめの時期はいつですか？" },
+        a: {
+          en: "This tour is planned for June through September 2027.",
+          ko: "이 투어는 2027년 6월부터 9월까지 운영 예정입니다.",
+          mn: "Энэ аялал 2027 оны 6-аас 9-р сард явагдахаар төлөвлөгдсөн.",
+          ja: "本ツアーは2027年6月から9月に実施予定です。",
+        },
+      },
+    ],
   },
 
   // ─────────────────────────────────────────────────────────────────────

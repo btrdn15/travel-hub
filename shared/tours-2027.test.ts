@@ -25,6 +25,7 @@ const EXPECTED_USD: Record<string, Record<number, number>> = {
   "winter-ice-fishing": { 1: 5960, 2: 3048, 3: 2077, 4: 1592, 5: 1300, 6: 1106 },
   "wildlife-photography": { 3: 1962, 4: 1530, 5: 1271, 6: 1507, 7: 1325, 8: 1189 },
   "nomadic-culture": { 1: 1990, 2: 1190, 3: 890, 4: 750, 5: 690, 6: 650 },
+  "horseback-nomadic": { 4: 990, 5: 940, 6: 890 },
 };
 
 const EXPECTED_META: Record<string, { days: number; nights: number; min: number; max: number }> = {
@@ -32,12 +33,13 @@ const EXPECTED_META: Record<string, { days: number; nights: number; min: number;
   "winter-ice-fishing": { days: 4, nights: 3, min: 1, max: 6 },
   "wildlife-photography": { days: 5, nights: 4, min: 3, max: 8 },
   "nomadic-culture": { days: 4, nights: 3, min: 1, max: 6 },
+  "horseback-nomadic": { days: 5, nights: 4, min: 4, max: 6 },
   "winter-hunting": { days: 6, nights: 5, min: 1, max: 4 },
 };
 
 const TODAY = "2026-11-11";
 
-test("exactly five tours with the documented slugs", () => {
+test("exactly six tours with the documented slugs", () => {
   assert.deepEqual(
     TOURS_2027.map((t) => t.slug).sort(),
     Object.keys(EXPECTED_META).sort(),
@@ -117,11 +119,25 @@ test("from-price is the lowest per-person price", () => {
   assert.equal(getFromPriceUsd("winter-ice-fishing"), 1106);
   assert.equal(getFromPriceUsd("wildlife-photography"), 1189);
   assert.equal(getFromPriceUsd("nomadic-culture"), 650);
+  assert.equal(getFromPriceUsd("horseback-nomadic"), 890);
+});
+
+test("horseback: 4–6 guests, June–September only", () => {
+  assert.equal(quote("horseback-nomadic", 3), null);
+  assert.equal(quote("horseback-nomadic", 7), null);
+  assert.deepEqual(quote("horseback-nomadic", 5), {
+    pricePerPersonUsd: 940, people: 5, totalUsd: 4700, depositUsd: 1410, balanceUsd: 3290,
+  });
+  assert.deepEqual(validateInquirySelection("horseback-nomadic", 4, "2027-07-10", TODAY), []);
+  assert.ok(validateInquirySelection("horseback-nomadic", 4, "2027-05-31", TODAY).includes("date_out_of_season"));
+  assert.ok(validateInquirySelection("horseback-nomadic", 4, "2027-10-01", TODAY).includes("date_out_of_season"));
+  assert.ok(validateInquirySelection("horseback-nomadic", 2, "2027-07-10", TODAY).includes("party_size"));
 });
 
 test("airport transfer included on the four core tours only", () => {
   for (const t of TOURS_2027) {
-    assert.equal(t.airportTransferIncluded, t.slug !== "winter-hunting", t.slug);
+    const core = t.slug !== "winter-hunting" && t.slug !== "horseback-nomadic";
+    assert.equal(t.airportTransferIncluded, core, t.slug);
   }
 });
 
