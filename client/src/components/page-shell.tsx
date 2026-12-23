@@ -21,9 +21,9 @@ export function PageShell({ title, children, wide }: { title: string; children: 
   );
 }
 
-export function TextSection({ title, children }: { title: string; children: ReactNode }) {
+export function TextSection({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
   return (
-    <section className="mb-10">
+    <section id={id} className="mb-10 scroll-mt-28">
       <h2 className="mb-3 text-xl font-semibold sm:text-2xl" style={{ color: brand.forest }}>
         {title}
       </h2>

@@ -82,6 +82,7 @@ export function SiteNavbar({ backLink }: SiteNavbarProps) {
     faq: nav.faq,
     contact: nav.contact,
     privacy: "",
+    terms: "",
     gallery: nav.gallery,
     comic: nav.comic,
   };

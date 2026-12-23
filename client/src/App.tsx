@@ -21,6 +21,8 @@ import AboutPage from "@/pages/about";
 import TravelInfoPage from "@/pages/travel-info";
 import FaqPage from "@/pages/faq";
 import PrivacyPage from "@/pages/privacy";
+import TermsPage from "@/pages/terms";
+import { Seo } from "@/components/seo";
 import { FloatingSocialLinks } from "@/components/floating-chat";
 import { GoogleAnalytics } from "@/components/google-analytics";
 
@@ -41,6 +43,7 @@ const LANG_PAGES = (
     ["/:lang/travel-information", TravelInfoPage],
     ["/:lang/faq", FaqPage],
     ["/:lang/privacy", PrivacyPage],
+    ["/:lang/booking-terms", TermsPage],
     ["/:lang/contact", BookingPage],
     ["/:lang/gallery", GalleryPage],
     ["/:lang/comic", ComicPage],
@@ -78,6 +81,7 @@ function App() {
       <TooltipProvider>
         <AuthProvider>
           <LangProvider>
+            <Seo />
             <GoogleAnalytics />
             <Toaster />
             <Router />

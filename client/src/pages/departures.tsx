@@ -7,7 +7,7 @@ import { formatDepartureRange } from "@/lib/format";
 import { TOURS_2027 } from "@shared/tours-2027";
 import { brand } from "@/lib/brand";
 
-/** 2027 Departures: зөвхөн баталгаажсан фото аяллын 2 огноо; бусад нь "dates on request" */
+/** 2027 Departures: баталгаажсан фото аяллын 2 огноо; бусад нь "private departure on request" */
 export default function DeparturesPage() {
   const { lang } = useLang();
   const paths = usePaths();
@@ -51,7 +51,10 @@ export default function DeparturesPage() {
               <Link href={paths.tour(tour.slug)} className="font-medium text-stone-900 hover:underline">
                 {tour.name[lang]}
               </Link>
-              <span className="text-sm text-stone-600">{c.datesOnRequest}</span>
+              <span className="text-sm text-stone-600">
+                {tour.operatingMonths && `${tour.tagline[lang]} · `}
+                {c.datesOnRequest}
+              </span>
             </li>
           ))}
         </ul>

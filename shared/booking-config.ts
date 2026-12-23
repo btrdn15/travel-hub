@@ -6,18 +6,11 @@
  * болон захиалгын dropdown дахин зөрөхгүй.
  *
  * TODO(4–5-р алхам): энэ урсгалыг (KRW нийт үнэ, банкны данс) USD inquiry
- * урсгалаар солино (30% урьдчилгаа, банкны мэдээлэл quote-ийн дараа).
+ * урсгалаар солино ($10 урьдчилгаа, банкны мэдээлэл quote-ийн дараа).
  */
-import { TOURS_2027, formatUsd, resolveTourSlug, type SiteLang } from "./tours-2027";
+import { DEPOSIT_AMOUNT_USD, TOURS_2027, formatUsd, resolveTourSlug, type SiteLang } from "./tours-2027";
 
-export { formatUsd };
-
-/**
- * Урьдчилгаа — бүх аялалд тогтмол дүн (USD). Хуучин: ₩50,000.
- * Анхаар: 2027 баримтын FAQ/Payment-д "30% deposit" гэж бичсэн хэвээр.
- * Нийт үнэ (priceTiers) KRW хэвээр.
- */
-export const DEPOSIT_AMOUNT_USD = 10;
+export { DEPOSIT_AMOUNT_USD, formatUsd };
 
 export type PriceTier = {
   minPeople: number;

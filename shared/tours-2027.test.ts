@@ -75,23 +75,23 @@ test("photography 6-person price stays above 5-person price (not smoothed)", () 
   assert.equal(getPricePerPersonUsd("wildlife-photography", 6), 1507);
 });
 
-test("quote: total = per-person × people, 30% deposit, 70% balance", () => {
+test("quote: total = per-person × people, flat $10 deposit, rest is balance", () => {
   for (const [slug, table] of Object.entries(EXPECTED_USD)) {
     for (const [p, price] of Object.entries(table)) {
       const people = Number(p);
       const q = quote(slug, people)!;
       assert.equal(q.totalUsd, price * people);
-      assert.equal(q.depositUsd, Math.round(price * people * 0.3));
+      assert.equal(q.depositUsd, 10);
       assert.equal(q.depositUsd + q.balanceUsd, q.totalUsd);
     }
   }
-  // Гар тооцоо: 2 × $2,988 = $5,976 → 30% = $1,792.8 → $1,793; үлдэгдэл $4,183
+  // Гар тооцоо: 2 × $2,988 = $5,976; урьдчилгаа $10; үлдэгдэл $5,966
   assert.deepEqual(quote("summer-fishing", 2), {
     pricePerPersonUsd: 2988,
     people: 2,
     totalUsd: 5976,
-    depositUsd: 1793,
-    balanceUsd: 4183,
+    depositUsd: 10,
+    balanceUsd: 5966,
   });
 });
 
@@ -126,7 +126,7 @@ test("horseback: 4–6 guests, June–September only", () => {
   assert.equal(quote("horseback-nomadic", 3), null);
   assert.equal(quote("horseback-nomadic", 7), null);
   assert.deepEqual(quote("horseback-nomadic", 5), {
-    pricePerPersonUsd: 940, people: 5, totalUsd: 4700, depositUsd: 1410, balanceUsd: 3290,
+    pricePerPersonUsd: 940, people: 5, totalUsd: 4700, depositUsd: 10, balanceUsd: 4690,
   });
   assert.deepEqual(validateInquirySelection("horseback-nomadic", 4, "2027-07-10", TODAY), []);
   assert.ok(validateInquirySelection("horseback-nomadic", 4, "2027-05-31", TODAY).includes("date_out_of_season"));

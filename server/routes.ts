@@ -9,7 +9,6 @@ import {
   getMaxPeopleForTour,
   getMinPeopleForTour,
 } from "@shared/booking-config";
-import { resolveNationalityId } from "@shared/nationalities";
 import {
   calculateBookingAmounts,
   generateBookingNumber,
@@ -18,12 +17,17 @@ import {
   resolveTourTitle,
 } from "./booking";
 import { registerAuthRoutes } from "./auth";
+import { buildSitemap } from "@shared/seo";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express,
 ): Promise<Server> {
   registerAuthRoutes(app);
+
+  app.get("/sitemap.xml", (_req: Request, res: Response) => {
+    res.type("application/xml").send(buildSitemap());
+  });
 
   app.get("/api/bookings/config", (_req: Request, res: Response) => {
     const bank = getBankTransferInfo();
@@ -90,28 +94,15 @@ export async function registerRoutes(
         });
       }
 
-      const nationalityId = resolveNationalityId(data.nationality);
-      if (!nationalityId) {
-        return res.status(400).json({
-          message:
-            data.lang === "ko"
-              ? "국적을 선택해 주세요."
-              : data.lang === "en"
-                ? "Please select a valid nationality."
-                : data.lang === "ja"
-                  ? "国籍を選択してください。"
-                  : "Иргэншлээ сонгоно уу.",
-        });
-      }
-
       const amounts = calculateBookingAmounts(data.tourSlug, data.numberOfPeople);
       const tourTitle = resolveTourTitle(data.tourSlug, data.lang);
 
       const booking = await storage.createBooking({
         bookingNumber: generateBookingNumber(),
         fullName: data.fullName,
-        nationality: nationalityId,
-        phone: data.phone,
+        // DB багана NOT NULL тул хоосон мөр
+        nationality: data.nationality ?? "",
+        phone: data.phone ?? "",
         kakaoId: data.kakaoId || null,
         email: data.email,
         tourSlug: data.tourSlug,

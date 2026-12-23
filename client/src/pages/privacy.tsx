@@ -1,22 +1,19 @@
 import { useLang } from "@/lib/lang";
 import { SITE_COPY } from "@/data/site-copy";
-import { PageShell } from "@/components/page-shell";
+import { PRIVACY_COPY } from "@/data/privacy-copy";
+import { PageShell, TextSection } from "@/components/page-shell";
 
-/**
- * Privacy Policy.
- * TODO(content): Privacy Policy-ийн бүрэн текст — LAUNCH-ААС ӨМНӨ ЗААВАЛ.
- * Inquiry form-ийн consent checkbox энэ хуудас руу холбогдоно.
- * Хамрах зүйлс (brief §11): хувийн мэдээллийн зөвшөөрөл, хадгалах хугацаа,
- * устгах хүсэлт, улс дамнасан дамжуулалт.
- */
 export default function PrivacyPage() {
   const { lang } = useLang();
-  const c = SITE_COPY[lang].privacy;
+  const p = PRIVACY_COPY[lang];
   return (
-    <PageShell title={c.title}>
-      <p className="rounded-xl border border-dashed border-stone-300 bg-white p-5 text-stone-700" data-todo="content">
-        {c.placeholder}
-      </p>
+    <PageShell title={SITE_COPY[lang].privacy.title}>
+      <p className="mb-8 text-sm text-stone-500">{p.updated}</p>
+      {p.sections.map((s) => (
+        <TextSection key={s.title} title={s.title}>
+          <p>{s.body}</p>
+        </TextSection>
+      ))}
     </PageShell>
   );
 }

@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { useLang, usePaths } from "@/lib/lang";
 import { resolveTourSlug } from "@shared/tours-2027";
 import { BookingForm } from "@/components/booking-form";
+import { ContactOptions } from "@/components/contact-options";
 import { SiteNavbar, SITE_NAVBAR_OFFSET } from "@/components/site-navbar";
 import olonNuurLogo from "@assets/olon_nuur_travel_logo.png";
 
@@ -18,7 +19,7 @@ const copy = {
     back: "홈으로",
     tag: "예약",
     title: "투어 예약 신청",
-    desc: "아래 양식을 작성해 주시면 이메일과 카카오톡으로 예약금 안내를 보내 드립니다.",
+    desc: "아래 양식을 작성해 주시면 이메일로 예약금 안내를 보내 드립니다.",
   },
   en: {
     back: "Back to home",
@@ -55,7 +56,8 @@ export default function BookingPage() {
     <div className="min-h-screen bg-stone-100">
       <SiteNavbar backLink={{ href: paths.page("home"), label: t.back }} />
 
-      <main className={`mx-auto max-w-2xl px-4 py-10 pb-24 sm:px-6 sm:py-12 md:py-16 sm:pb-16 ${SITE_NAVBAR_OFFSET}`}>
+      <div className={SITE_NAVBAR_OFFSET}>
+      <main className="mx-auto max-w-2xl px-4 py-10 pb-24 sm:px-6 sm:py-12 sm:pb-16">
         <Link
           href={paths.page("home")}
           className="inline-flex items-center gap-2 text-sm text-stone-600 hover:text-amber-700 mb-8"
@@ -64,16 +66,19 @@ export default function BookingPage() {
           {t.back}
         </Link>
 
-        <span className="inline-block text-sm font-semibold text-amber-600 tracking-widest uppercase mb-2">
+        <span className="block text-sm font-semibold text-amber-600 tracking-widest uppercase mb-2">
           {t.tag}
         </span>
         <h1 className="text-3xl md:text-4xl font-bold text-stone-900 mb-3">{t.title}</h1>
-        <p className="text-stone-600 leading-relaxed mb-10">{t.desc}</p>
+        <p className="text-stone-600 leading-relaxed mb-6">{t.desc}</p>
+
+        <ContactOptions />
 
         <div className="rounded-2xl bg-stone-900 border border-stone-800 p-6 md:p-8 shadow-xl">
           <BookingForm defaultTourSlug={tourSlug} />
         </div>
       </main>
+      </div>
 
       <footer className="py-8 px-6 border-t border-stone-200 bg-white mt-12">
         <FooterInner />

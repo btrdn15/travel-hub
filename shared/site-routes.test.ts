@@ -19,7 +19,7 @@ test("localized paths", () => {
 
 test("langFromPath", () => {
   assert.equal(langFromPath("/ko/tours/x"), "ko");
-  assert.equal(langFromPath("/mn/"), null, "Mongolian is no longer a site language");
+  assert.equal(langFromPath("/mn/"), "mn");
   assert.equal(langFromPath("/"), null);
   assert.equal(langFromPath("/ont1"), null);
   assert.equal(langFromPath("/fr/tours"), null);
@@ -57,14 +57,10 @@ test("current URLs are not redirected", () => {
   }
 });
 
-test("Mongolian removed: /mn/… redirects to the English page", () => {
-  assert.equal(resolveLegacyRedirect("/mn"), "/en/");
-  assert.equal(resolveLegacyRedirect("/mn/"), "/en/");
-  assert.equal(resolveLegacyRedirect("/mn/faq"), "/en/faq");
-  assert.equal(resolveLegacyRedirect("/mn/tours/summer-fishing"), "/en/tours/summer-fishing");
-  assert.equal(resolveLegacyRedirect("/mn/contact", "?tour=winter-hunting"), "/en/contact?tour=winter-hunting");
-  // хуучин slug, /book: нэг 301-ээр эцсийн хаяг руу
-  assert.equal(resolveLegacyRedirect("/mn/tours/bird-photography"), "/en/tours/wildlife-photography");
-  assert.equal(resolveLegacyRedirect("/mn/book", "?tour=arburd-gobi"), "/en/contact?tour=nomadic-culture");
-  assert.equal(resolveLegacyRedirect("/mnx/faq"), null);
+test("Mongolian pages are served under /mn/", () => {
+  for (const p of ["/mn", "/mn/", "/mn/faq", "/mn/tours/summer-fishing"]) {
+    assert.equal(resolveLegacyRedirect(p), null, p);
+  }
+  assert.equal(resolveLegacyRedirect("/mn/tours/bird-photography"), "/mn/tours/wildlife-photography");
+  assert.equal(resolveLegacyRedirect("/mn/book", "?tour=arburd-gobi"), "/mn/contact?tour=nomadic-culture");
 });

@@ -5,6 +5,7 @@ import { SITE_COPY } from "@/data/site-copy";
 import type { Tour } from "@/data/tours";
 import { localize } from "@/lib/localize";
 import { brand } from "@/lib/brand";
+import { tourCardImage } from "@/data/webp";
 import { PRICE_ON_REQUEST, formatUsd, getFromPriceUsd, getTour2027 } from "@shared/tours-2027";
 
 /**
@@ -24,7 +25,7 @@ export function TourCard({ tour }: { tour: Tour }) {
       <article className="flex h-full flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition-shadow group-hover:shadow-md">
         <div className="aspect-[4/3] overflow-hidden bg-stone-200">
           <img
-            src={tour.hero.imageHd ?? tour.hero.image}
+            src={tourCardImage(tour.slug) ?? tour.hero.imageHd ?? tour.hero.image}
             alt={title}
             loading="lazy"
             decoding="async"

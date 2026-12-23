@@ -1,3 +1,5 @@
+import { preferWebp } from "./webp";
+
 export type ComicImage = {
   src: string;
   alt: string;
@@ -27,7 +29,7 @@ function loadEpisode(id: string, episodeNumber: number): ComicImage[] {
   return Object.keys(modules)
     .sort()
     .map((path, index) => ({
-      src: modules[path],
+      src: preferWebp(path, modules[path]),
       alt: `Episode ${episodeNumber} — ${index + 1}`,
     }));
 }

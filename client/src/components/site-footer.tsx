@@ -1,8 +1,10 @@
 import { Link } from "wouter";
-import { Instagram, Mail, Phone, Globe2 } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone, Globe2 } from "lucide-react";
 import { useLang, usePaths } from "@/lib/lang";
 import { SITE_COPY } from "@/data/site-copy";
 import { CONTACT } from "@/data/website-content";
+import { COMPANY } from "@shared/company";
+import { ABOUT_COPY } from "@/data/about-copy";
 import { brand } from "@/lib/brand";
 import olonNuurLogo from "@assets/olon_nuur_travel_logo.png";
 
@@ -57,6 +59,16 @@ export function SiteFooter() {
                 {CONTACT.instagram}
               </a>
             </li>
+            <li className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0 opacity-70" aria-hidden />
+              {COMPANY.mapUrl ? (
+                <a href={COMPANY.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  {COMPANY.location[lang]}
+                </a>
+              ) : (
+                <span>{COMPANY.location[lang]}</span>
+              )}
+            </li>
           </ul>
         </div>
 
@@ -69,12 +81,15 @@ export function SiteFooter() {
         </nav>
 
         <div className="flex flex-col gap-2 text-sm md:items-end">
-          <Link href={paths.page("faq")} className="hover:text-white">{c.footer.terms}</Link>
+          <Link href={paths.page("terms")} className="hover:text-white">{c.footer.terms}</Link>
+          {/* Энгийн <a>: hash руу гүйлгэхийн тулд (pages/terms.tsx) */}
+          <a href={`${paths.page("terms")}#cancellation`} className="hover:text-white">{ABOUT_COPY.cancellationPolicy[lang]}</a>
           <Link href={paths.page("privacy")} className="hover:text-white">{c.footer.privacy}</Link>
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">
-        © {new Date().getFullYear()} Olon Nuur Travel LLC. {c.footer.rights}
+        © {new Date().getFullYear()} {COMPANY.legalName[lang]}. {c.footer.rights} | {ABOUT_COPY.registration[lang]}{" "}
+        {COMPANY.registrationNumber}
       </div>
     </footer>
   );

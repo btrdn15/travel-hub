@@ -15,6 +15,23 @@ export const CONTACT = {
   websiteUrl: "https://www.olonnuurtravel.mn",
 } as const;
 
+/**
+ * WhatsApp дугаар, улсын кодтой, зөвхөн цифр (жишээ: "97699112233").
+ * Хоосон бол WhatsApp товчнууд харагдахгүй. Дугаар WhatsApp-тай эсэхийг шалгаад бичнэ.
+ */
+const WHATSAPP_NUMBER: string = "";
+
+export function whatsappUrl(): string | null {
+  return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : null;
+}
+
+export const ASK_ON_WHATSAPP: Record<Lang, string> = {
+  en: "Ask on WhatsApp",
+  ko: "WhatsApp으로 문의",
+  mn: "WhatsApp-аар асуух",
+  ja: "WhatsAppで質問する",
+};
+
 import type { GalleryCategoryId } from "@/data/gallery-images";
 type ComicEpisodeId = "episode-01" | "episode-02" | "episode-03" | "episode-04";
 

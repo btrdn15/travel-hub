@@ -4,6 +4,8 @@
  * EN, KO, MN: docs/2027/2027-website-content.md-ээс ЯГ хуулсан. Текстийн цорын ганц эх сурвалж.
  * JA: баримтад байхгүй тул орчуулсан — мэргэжлийн хүнээр шалгуулах.
  * Товч, гарчиг зэрэг UI-ийн богино бичвэрүүдийг (баримтад байхгүй) "UI" гэж тэмдэглэв.
+ * 2026-12-23: "үндсэн 4 аялал" гэснийг 6 аялалтай зөрж байсан тул аяллын нэрээр тодруулав.
+ * 2026-12-23: урьдчилгаа 30% → нэг захиалгад $10 (shared/tours-2027.ts DEPOSIT_AMOUNT_USD).
  * Баримтад байхгүй агуулгыг TODO(content) гэж тэмдэглэсэн.
  */
 import type { Lang } from "@/lib/lang";
@@ -30,11 +32,9 @@ export type SiteCopy = {
   home: {
     heroTitle: string;
     heroSubtitle: string;
-    intro: string;
     highlights: string;
     toursTitle: string;
     whyTitle: string;
-    whyItems: string[];
     departuresTitle: string;
     howTitle: string;
     howSteps: string[];
@@ -62,7 +62,6 @@ export type SiteCopy = {
   };
   about: {
     title: string;
-    placeholder: string;
   };
   travelInfo: {
     title: string;
@@ -79,12 +78,10 @@ export type SiteCopy = {
     payment: string;
     cancellationTitle: string;
     cancellation: string;
-    faqTitle: string;
     items: QA[];
   };
   privacy: {
     title: string;
-    placeholder: string;
   };
   contact: {
     title: string;
@@ -106,40 +103,31 @@ const en: SiteCopy = {
     tours: "Tours",
     departures: "2027 Departures",
     about: "About Us",
-    travelInfo: "Travel Information",
+    travelInfo: "Travel Info",
     faq: "FAQ",
     contact: "Contact",
     gallery: "Gallery",
     comic: "Comic",
     requestTour: "Request a Tour",
-    exploreTours: "Explore Tours",
+    exploreTours: "See tours",
     menuOpen: "Open menu",
     menuClose: "Close menu",
     langSwitch: "Change language",
   },
   home: {
     heroTitle: "Rare Mongolia. Real Experience.",
-    heroSubtitle: "",
-    intro:
-      "Discover Mongolia beyond the ordinary. OLON NUUR TRAVEL creates small-group journeys connecting travelers with wildlife, rivers, vast landscapes and living nomadic traditions.",
+    heroSubtitle: "Small-group fishing, wildlife and nomadic journeys in Mongolia",
     highlights:
-      "Small groups, local support teams, thoughtful itineraries, airport pickup and drop-off on our four core tours, and personal replies within 24 hours.",
+      "Small groups, local support teams, thoughtful itineraries, airport pickup and drop-off on four of our tours, and personal replies within 24 hours.",
     toursTitle: "Tours",
     whyTitle: "Why travel with us", // UI
-    whyItems: [
-      "Small groups",
-      "Local support teams",
-      "Thoughtful itineraries",
-      "Airport pickup and drop-off on our four core tours",
-      "Personal replies within 24 hours",
-    ],
     departuresTitle: "2027 Departures",
     howTitle: "How it works", // UI; steps: technical brief §3
     howSteps: [
       "Send an inquiry",
       "Receive a quotation",
       "Sign the agreement",
-      "Pay the 30% deposit",
+      "Pay the $10 deposit",
       "Travel",
       "Share your feedback",
     ],
@@ -160,15 +148,13 @@ const en: SiteCopy = {
   },
   departures: {
     title: "2027 Departures",
-    text: "Wildlife Photography: 16–20 June and 18–22 August 2027. Other tours: dates on request.",
+    text: "Wildlife Photography: 16–20 June and 18–22 August 2027. All other tours: private departures on request.",
     photographyLabel: "Confirmed departures",
     otherTours: "Other tours",
-    datesOnRequest: "Dates on request",
+    datesOnRequest: "Private departure on request",
   },
   about: {
     title: "About Us",
-    // TODO(content): компанийн танилцуулга, бодит баг, үйл ажиллагааны зарчим (brief §2)
-    placeholder: "More about our company and team will be added soon.",
   },
   travelInfo: {
     title: "Travel Information",
@@ -180,29 +166,25 @@ const en: SiteCopy = {
       "Pre-departure information pack is sent seven days before the tour (or immediately after confirmation for late bookings): final itinerary, weather, clothing/equipment, airport pickup, emergency contacts, insurance and balance payment.",
   },
   faq: {
-    title: "FAQ / Booking Terms",
+    title: "FAQ",
     bookingTitle: "Booking",
     booking:
       "Send tour name, preferred dates, number of travelers and contact details. We respond to initial inquiries within 24 hours, including weekends. Bookings require written confirmation.",
     paymentTitle: "Payment",
     payment:
-      "A 30% deposit confirms an accepted booking. The remaining 70% is paid after arrival in Mongolia but in full before tour start. International flights are excluded. Prices are per person in USD, varying by group size. Applicable taxes/VAT and statutory fees must be clarified in the final quotation before payment.",
+      "A deposit of $10 per booking confirms an accepted booking. The remaining balance is paid after arrival in Mongolia, in full before tour start. International flights are excluded. Prices are per person in USD, varying by group size. Applicable taxes/VAT and statutory fees must be clarified in the final quotation before payment.",
     cancellationTitle: "Cancellation",
     cancellation:
       "Deposit refund (not refund of full tour price): 30+ days before departure 100%; 15–29 days 50%; 7–14 days 25%; 0–6 days or no-show 0%. One date change may be requested more than 15 days in advance, subject to availability, season, non-refundable supplier costs and price differences. Final contract and applicable law govern.",
-    faqTitle: "FAQ",
     items: [
       { q: "Are international flights included?", a: "No." },
-      { q: "Are airport transfers included?", a: "Yes, for the four core tours." },
+      { q: "Are airport transfers included?", a: "Yes, on four tours: Summer Fishing, Winter Ice Fishing, Wildlife Photography and Nomadic Culture. The Horseback & Nomadic Life tour starts and ends in Ulaanbaatar and does not include airport transfers." },
       { q: "Are private tours available?", a: "Subject to season, availability and permits." },
       { q: "Can I book the hunting tour?", a: "Not yet; information inquiries only pending legal and safety clearance." },
     ],
   },
   privacy: {
     title: "Privacy Policy",
-    // TODO(content): Privacy Policy — LAUNCH-ААС ӨМНӨ ЗААВАЛ
-    placeholder:
-      "Our privacy policy is being finalized. For questions about your personal data, please contact olonnuurtravel@gmail.com.",
   },
   contact: {
     title: "Contact",
@@ -237,23 +219,14 @@ const ko: SiteCopy = {
   },
   home: {
     heroTitle: "Rare Mongolia. Real Experience.",
-    heroSubtitle: "특별한 몽골, 진정한 경험.",
-    intro:
-      "OLON NUUR TRAVEL은 몽골의 야생동물, 강, 광활한 자연과 유목 문화를 경험하는 소규모 여행을 제공합니다.",
+    heroSubtitle: "소규모로 떠나는 몽골 낚시, 야생동물, 유목 문화 여행",
     highlights:
-      "소규모 여행, 현지 전문 인력, 세심한 일정 운영, 주요 4개 상품의 공항 픽업·샌딩 포함, 첫 문의 24시간 이내 답변.",
+      "소규모 여행, 현지 전문 인력, 세심한 일정 운영, 4개 상품 공항 픽업·샌딩 포함, 첫 문의 24시간 이내 답변.",
     toursTitle: "여행 상품",
     whyTitle: "OLON NUUR TRAVEL을 선택하는 이유",
-    whyItems: [
-      "소규모 여행",
-      "현지 전문 인력",
-      "세심한 일정 운영",
-      "주요 4개 상품의 공항 픽업·샌딩 포함",
-      "첫 문의 24시간 이내 답변",
-    ],
     departuresTitle: "2027 출발 일정",
     howTitle: "예약 절차",
-    howSteps: ["문의 보내기", "견적 받기", "계약", "예약금 30% 납부", "여행", "후기 남기기"],
+    howSteps: ["문의 보내기", "견적 받기", "계약", "예약금 $10 납부", "여행", "후기 남기기"],
   },
   tours: {
     title: "여행 상품",
@@ -271,15 +244,13 @@ const ko: SiteCopy = {
   },
   departures: {
     title: "2027 출발 일정",
-    text: "사진 탐험: 2027년 6월 16~20일, 8월 18~22일. 기타 일정 문의.",
+    text: "사진 탐험: 2027년 6월 16~20일, 8월 18~22일. 다른 상품은 문의 시 단독 일정으로 진행합니다.",
     photographyLabel: "확정 출발일",
     otherTours: "기타 상품",
-    datesOnRequest: "일정 문의",
+    datesOnRequest: "단독 출발, 일정 협의",
   },
   about: {
     title: "회사 소개",
-    // TODO(content)
-    placeholder: "회사 및 팀 소개는 곧 추가될 예정입니다.",
   },
   travelInfo: {
     title: "여행 안내",
@@ -291,29 +262,25 @@ const ko: SiteCopy = {
       "출발 7일 전 최종 일정, 날씨, 준비물, 픽업, 비상 연락처, 보험 및 잔금 안내 자료를 발송합니다. 7일 이내 예약은 확정 즉시 발송합니다.",
   },
   faq: {
-    title: "FAQ · 예약 규정",
+    title: "자주 묻는 질문",
     bookingTitle: "예약",
     booking:
       "여행 상품, 희망 날짜, 인원수 및 연락처를 보내 주세요. 주말 포함 첫 문의에 24시간 이내 답변합니다. 예약은 서면 확정 후 유효합니다.",
     paymentTitle: "결제",
     payment:
-      "예약 승인 후 총 여행비의 30%를 예약금으로 납부합니다. 잔금 70%는 몽골 도착 후 여행 시작 전에 완납합니다. 국제선 항공권 제외. 가격은 인원별 1인당 USD 요금이며 세금, 부가가치세 및 법정 비용은 결제 전 최종 견적에서 안내합니다.",
+      "예약 승인 후 예약 1건당 예약금 $10를 납부합니다. 잔금은 몽골 도착 후 여행 시작 전에 완납합니다. 국제선 항공권 제외. 가격은 인원별 1인당 USD 요금이며 세금, 부가가치세 및 법정 비용은 결제 전 최종 견적에서 안내합니다.",
     cancellationTitle: "취소",
     cancellation:
       "환불률은 전체 여행비가 아닌 예약금에 적용됩니다. 출발 30일 이상 전 100%, 15~29일 50%, 7~14일 25%, 0~6일 또는 노쇼 0%. 출발 15일 초과 전에 날짜 변경 1회 요청 가능하며 시즌, 가능 여부, 환불 불가 공급업체 비용 및 가격 차액에 따릅니다. 최종 계약과 적용 법률이 우선합니다.",
-    faqTitle: "FAQ",
     items: [
       { q: "국제선 항공권 포함?", a: "아니요." },
-      { q: "공항 픽업·샌딩 포함?", a: "네, 주요 4개 상품에 포함됩니다." },
+      { q: "공항 픽업·샌딩 포함?", a: "네, 여름 낚시, 겨울 얼음낚시, 야생동물 사진, 유목 문화 체험 4개 상품에 포함됩니다. 승마 & 유목 생활 체험은 울란바토르에서 출발·도착하며 공항 픽업·샌딩이 포함되지 않습니다." },
       { q: "프라이빗 여행 가능?", a: "시즌, 가능 여부 및 허가 조건에 따릅니다." },
       { q: "사냥 여행 예약 가능?", a: "아직 불가하며 정보 문의만 가능합니다." },
     ],
   },
   privacy: {
     title: "개인정보 처리방침",
-    // TODO(content): LAUNCH-ААС ӨМНӨ ЗААВАЛ
-    placeholder:
-      "개인정보 처리방침은 현재 준비 중입니다. 개인정보 관련 문의는 olonnuurtravel@gmail.com 으로 연락해 주세요.",
   },
   contact: {
     title: "문의·예약",
@@ -335,10 +302,10 @@ const mn: SiteCopy = {
     tours: "Аяллууд",
     departures: "2027 оны аялал",
     about: "Бидний тухай",
-    travelInfo: "Аяллын мэдээлэл",
-    faq: "Асуулт, хариулт",
+    travelInfo: "Мэдээлэл",
+    faq: "Асуулт",
     contact: "Холбоо барих",
-    gallery: "Зургийн цомог",
+    gallery: "Зураг",
     comic: "Комик",
     requestTour: "Аялал хүсэх",
     exploreTours: "Аяллууд үзэх",
@@ -348,23 +315,14 @@ const mn: SiteCopy = {
   },
   home: {
     heroTitle: "Rare Mongolia. Real Experience.",
-    heroSubtitle: "Ховор Монгол. Жинхэнэ мэдрэмж.",
-    intro:
-      "OLON NUUR TRAVEL нь Монголын зэрлэг амьтан, гол мөрөн, уудам байгаль, нүүдлийн соёлыг мэдрүүлэх жижиг бүлгийн аяллуудыг зохион байгуулна.",
+    heroSubtitle: "Загасчлал, зэрлэг амьтан, нүүдэлчдийн ахуйтай танилцах жижиг бүлгийн аялал",
     highlights:
-      "Жижиг бүлэг, орон нутгийн мэргэжлийн баг, нягт төлөвлөсөн хөтөлбөр, үндсэн дөрвөн аяллын нисэх буудлын тосолт, анхны хүсэлтэд 24 цагийн дотор хариу.",
+      "Жижиг бүлэг, орон нутгийн мэргэжлийн баг, нягт төлөвлөсөн хөтөлбөр, дөрвөн аяллын нисэх буудлын тосолт, анхны хүсэлтэд 24 цагийн дотор хариу.",
     toursTitle: "Аяллууд",
     whyTitle: "Яагаад бидэнтэй аялах вэ",
-    whyItems: [
-      "Жижиг бүлэг",
-      "Орон нутгийн мэргэжлийн баг",
-      "Нягт төлөвлөсөн хөтөлбөр",
-      "Үндсэн дөрвөн аяллын нисэх буудлын тосолт",
-      "Анхны хүсэлтэд 24 цагийн дотор хариу",
-    ],
     departuresTitle: "2027 оны аялал",
     howTitle: "Захиалгын алхам",
-    howSteps: ["Хүсэлт илгээх", "Үнийн санал авах", "Гэрээ байгуулах", "30% урьдчилгаа төлөх", "Аялал", "Сэтгэгдэл үлдээх"],
+    howSteps: ["Хүсэлт илгээх", "Үнийн санал авах", "Гэрээ байгуулах", "$10 урьдчилгаа төлөх", "Аялал", "Сэтгэгдэл үлдээх"],
   },
   tours: {
     title: "Аяллууд",
@@ -382,15 +340,13 @@ const mn: SiteCopy = {
   },
   departures: {
     title: "2027 оны аялал",
-    text: "Фото аялал: 2027.06.16–20, 08.18–22. Бусад огноо хүсэлтээр.",
+    text: "Фото аялал: 2027.06.16–20, 08.18–22. Бусад аялал хүсэлтээр, хувийн огноогоор явна.",
     photographyLabel: "Батлагдсан огноо",
     otherTours: "Бусад аялал",
-    datesOnRequest: "Огноо хүсэлтээр",
+    datesOnRequest: "Хувийн аялал, огноо хүсэлтээр",
   },
   about: {
     title: "Бидний тухай",
-    // TODO(content)
-    placeholder: "Компани, багийн танилцуулга удахгүй нэмэгдэнэ.",
   },
   travelInfo: {
     title: "Аяллын мэдээлэл",
@@ -402,29 +358,25 @@ const mn: SiteCopy = {
       "Аяллаас 7 хоногийн өмнө хөтөлбөр, цаг агаар, хэрэглэл, тосолт, холбоо барих мэдээлэл, даатгал, үлдэгдэл төлбөрийн мэдээлэл илгээнэ. 7 хоногоос дотогш захиалгад баталгаажмагц илгээнэ.",
   },
   faq: {
-    title: "Асуулт, хариулт · Захиалгын нөхцөл",
+    title: "Асуулт, хариулт",
     bookingTitle: "Захиалга",
     booking:
       "Аяллын нэр, хүссэн огноо, хүний тоо, холбоо барих мэдээллээ илгээнэ үү. Анхны хүсэлтэд амралтын өдөр үл харгалзан 24 цагийн дотор хариулна. Захиалга бичгээр баталгаажсанаар хүчинтэй.",
     paymentTitle: "Төлбөр",
     payment:
-      "Захиалгыг 30%-ийн урьдчилгаагаар баталгаажуулна. Үлдэгдэл 70%-ийг Монголд ирсний дараа, аялал эхлэхээс өмнө бүрэн төлнө. Олон улсын нислэг ороогүй. Үнэ нь бүлгийн хэмжээнээс хамаарах нэг хүний USD үнэ. Холбогдох татвар, НӨАТ, хураамжийг төлбөрөөс өмнөх эцсийн саналд тодруулна.",
+      "Захиалга бүрийг $10-ын урьдчилгаагаар баталгаажуулна. Үлдэгдэл төлбөрийг Монголд ирсний дараа, аялал эхлэхээс өмнө бүрэн төлнө. Олон улсын нислэг ороогүй. Үнэ нь бүлгийн хэмжээнээс хамаарах нэг хүний USD үнэ. Холбогдох татвар, НӨАТ, хураамжийг төлбөрөөс өмнөх эцсийн саналд тодруулна.",
     cancellationTitle: "Цуцлалт",
     cancellation:
       "Цуцлалтын буцаан олголтын хувь нь нийт үнэ бус зөвхөн урьдчилгаанд хамаарна: 30+ хоног 100%, 15–29 хоног 50%, 7–14 хоног 25%, 0–6 хоног болон ирээгүй тохиолдолд 0%. 15-аас дээш хоногийн өмнө огноо нэг удаа өөрчлөх хүсэлт гаргаж болно; сул боломж, улирал, нийлүүлэгчийн буцаагдахгүй зардал, үнийн зөрүүг харгалзана. Эцсийн гэрээ, холбогдох хууль үйлчилнэ.",
-    faqTitle: "Асуулт, хариулт",
     items: [
       { q: "Олон улсын нислэг багтсан уу?", a: "Үгүй." },
-      { q: "Нисэх буудлын тосолт багтсан уу?", a: "Тийм, үндсэн дөрвөн аялалд." },
+      { q: "Нисэх буудлын тосолт багтсан уу?", a: "Тийм, зуны загасчлал, өвлийн мөсөн загасчлал, гэрэл зураг, нүүдлийн соёлын аялалд багтсан. Морин аялал Улаанбаатараас эхэлж, Улаанбаатарт дуусах тул нисэх буудлын тосолт ороогүй." },
       { q: "Хувийн аялал боломжтой юу?", a: "Улирал, багтаамж, зөвшөөрлөөс хамаарна." },
       { q: "Өвлийн ангийн аяллыг захиалж болох уу?", a: "Одоогоор зөвхөн мэдээллийн хүсэлт авч байна." },
     ],
   },
   privacy: {
     title: "Нууцлалын бодлого",
-    // TODO(content): LAUNCH-ААС ӨМНӨ ЗААВАЛ
-    placeholder:
-      "Нууцлалын бодлогыг эцэслэж байна. Хувийн мэдээлэлтэй холбоотой асуултаа olonnuurtravel@gmail.com хаягаар илгээнэ үү.",
   },
   contact: {
     title: "Холбоо барих",
@@ -459,23 +411,14 @@ const ja: SiteCopy = {
   },
   home: {
     heroTitle: "Rare Mongolia. Real Experience.",
-    heroSubtitle: "希少なモンゴル、本物の体験。",
-    intro:
-      "ありきたりではないモンゴルへ。OLON NUUR TRAVELは、野生動物、川、広大な大地、そして今も息づく遊牧の伝統と旅行者をつなぐ少人数制の旅をご提供します。",
+    heroSubtitle: "釣り、野生動物、遊牧文化を楽しむモンゴル少人数ツアー",
     highlights:
-      "少人数制、現地サポートチーム、丁寧に練られた旅程、主要4ツアーの空港送迎、そして24時間以内の個別返信。",
+      "少人数制、現地サポートチーム、丁寧に練られた旅程、4つのツアーの空港送迎、そして24時間以内の個別返信。",
     toursTitle: "ツアー",
     whyTitle: "選ばれる理由",
-    whyItems: [
-      "少人数制",
-      "現地サポートチーム",
-      "丁寧に練られた旅程",
-      "主要4ツアーの空港送迎",
-      "24時間以内の個別返信",
-    ],
     departuresTitle: "2027年出発日程",
     howTitle: "ご予約の流れ",
-    howSteps: ["お問い合わせ", "お見積もり", "ご契約", "30%デポジットのお支払い", "ご旅行", "ご感想"],
+    howSteps: ["お問い合わせ", "お見積もり", "ご契約", "$10デポジットのお支払い", "ご旅行", "ご感想"],
   },
   tours: {
     title: "ツアー",
@@ -493,15 +436,13 @@ const ja: SiteCopy = {
   },
   departures: {
     title: "2027年出発日程",
-    text: "野生動物写真ツアー：2027年6月16〜20日、8月18〜22日。その他のツアー：日程はお問い合わせください。",
+    text: "野生動物写真ツアー：2027年6月16〜20日、8月18〜22日。その他のツアー：ご希望に応じたプライベート日程で催行します。",
     photographyLabel: "確定出発日",
     otherTours: "その他のツアー",
-    datesOnRequest: "日程はお問い合わせ",
+    datesOnRequest: "プライベート出発（日程応相談）",
   },
   about: {
     title: "会社案内",
-    // TODO(content)
-    placeholder: "会社およびチームのご紹介は近日掲載予定です。",
   },
   travelInfo: {
     title: "旅行情報",
@@ -513,29 +454,25 @@ const ja: SiteCopy = {
       "出発7日前（直前のご予約の場合は確定後すぐ）に、最終旅程、天候、服装・装備、空港送迎、緊急連絡先、保険、残金のお支払いに関するご案内をお送りします。",
   },
   faq: {
-    title: "よくある質問・予約規定",
+    title: "よくある質問",
     bookingTitle: "ご予約",
     booking:
       "ツアー名、ご希望の日程、人数、ご連絡先をお送りください。初回のお問い合わせには週末を含め24時間以内にご返信します。ご予約は書面での確定をもって成立します。",
     paymentTitle: "お支払い",
     payment:
-      "ご予約承認後、30%のデポジットのお支払いでご予約が確定します。残金70%はモンゴル到着後、ツアー開始前までに全額お支払いください。国際線航空券は含まれません。料金は人数により異なる1名あたりのUSD料金です。適用される税金・付加価値税および法定費用は、お支払い前の最終見積もりで明示します。",
+      "ご予約承認後、ご予約1件につき$10のデポジットのお支払いでご予約が確定します。残金はモンゴル到着後、ツアー開始前までに全額お支払いください。国際線航空券は含まれません。料金は人数により異なる1名あたりのUSD料金です。適用される税金・付加価値税および法定費用は、お支払い前の最終見積もりで明示します。",
     cancellationTitle: "キャンセル",
     cancellation:
       "返金率はツアー代金全額ではなくデポジットに適用されます：出発30日以上前 100%、15〜29日前 50%、7〜14日前 25%、0〜6日前またはノーショー 0%。出発15日より前であれば、空き状況、シーズン、返金不可の手配先費用および料金差額を条件に、日程変更を1回ご依頼いただけます。最終契約および適用法令が優先されます。",
-    faqTitle: "よくある質問",
     items: [
       { q: "国際線航空券は含まれますか？", a: "いいえ。" },
-      { q: "空港送迎は含まれますか？", a: "はい、主要4ツアーに含まれます。" },
+      { q: "空港送迎は含まれますか？", a: "はい、夏の淡水釣り、冬の氷上釣り、野生動物写真、遊牧文化体験の4ツアーに含まれます。乗馬＆遊牧生活体験はウランバートル発着のため、空港送迎は含まれません。" },
       { q: "プライベートツアーは可能ですか？", a: "シーズン、空き状況、許可によります。" },
       { q: "狩猟ツアーは予約できますか？", a: "まだできません。法的・安全上の確認が完了するまで、情報のお問い合わせのみ承ります。" },
     ],
   },
   privacy: {
     title: "プライバシーポリシー",
-    // TODO(content): LAUNCH-ААС ӨМНӨ ЗААВАЛ
-    placeholder:
-      "プライバシーポリシーは現在準備中です。個人情報に関するお問い合わせは olonnuurtravel@gmail.com までご連絡ください。",
   },
   contact: {
     title: "お問い合わせ",

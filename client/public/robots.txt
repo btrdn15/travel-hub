@@ -5,3 +5,5 @@ Disallow: /ont3
 Disallow: /on1
 Disallow: /on2
 Disallow: /on3
+
+Sitemap: https://www.olonnuurtravel.mn/sitemap.xml

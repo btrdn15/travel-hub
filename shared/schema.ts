@@ -28,8 +28,9 @@ export const bookings = pgTable("bookings", {
 
 export const bookingSubmitSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
-  nationality: z.enum(NATIONALITY_IDS),
-  phone: z.string().min(5, "Phone is required"),
+  // Маягтаас 2026-12-23-нд хассан; хуучин tab-аас ирвэл хүлээж авна
+  nationality: z.enum(NATIONALITY_IDS).optional(),
+  phone: z.string().optional(),
   kakaoId: z.string().optional(),
   email: z.string().email("Valid email required"),
   tourSlug: z.string().min(1, "Tour is required"),

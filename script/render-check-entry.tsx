@@ -22,6 +22,7 @@ import AboutPage from "@/pages/about";
 import TravelInfoPage from "@/pages/travel-info";
 import FaqPage from "@/pages/faq";
 import PrivacyPage from "@/pages/privacy";
+import TermsPage from "@/pages/terms";
 
 export const PAGES: Record<string, ComponentType> = {
   home: HomePage,
@@ -36,6 +37,7 @@ export const PAGES: Record<string, ComponentType> = {
   travelInfo: TravelInfoPage,
   faq: FaqPage,
   privacy: PrivacyPage,
+  terms: TermsPage,
 };
 
 export function render(pageKey: string, path: string): string {

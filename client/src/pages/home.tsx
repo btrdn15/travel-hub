@@ -9,14 +9,18 @@ import { SiteFooter } from "@/components/site-footer";
 import { TourCard } from "@/components/tour-card";
 import { toursInCatalogOrder } from "@/data/tours";
 import { HERO_SLIDES, HERO_SLIDE_INTERVAL_MS } from "@/data/hero-slides";
+import { REVIEWS } from "@/data/company-info";
+import { ABOUT_COPY, WHY_US } from "@/data/about-copy";
+import { ReviewList } from "@/components/reviews";
+import { ASK_ON_WHATSAPP, whatsappUrl } from "@/data/website-content";
 import { HIGH_FETCH_PRIORITY } from "@/lib/utils";
 import { formatDepartureRange } from "@/lib/format";
 import { getTour2027 } from "@shared/tours-2027";
 
 /**
  * Нүүр хуудас — brief §3-ийн дараалал:
- * Hero → 5 аяллын карт → Why us → 2027 оны аялал → How it works → Footer.
- * Хуурамч үнэлгээ, од, статистик, QR код байхгүй. Review хэсэг Phase 2.
+ * Hero → аяллын картууд → Why us → 2027 оны аялал → How it works → Footer.
+ * Хуурамч үнэлгээ, од, статистик, QR код байхгүй. Review хэсэг бодит сэтгэгдэл (company-info.ts) нэмэгдэхэд л гарна.
  */
 
 function SectionHeading({ title, light }: { title: string; light?: boolean }) {
@@ -42,27 +46,31 @@ function HeroSection() {
   const paths = usePaths();
   const c = SITE_COPY[lang];
   const [activeSlide, setActiveSlide] = useState(0);
+  // Слайдуудыг нэг нэгээр нь татна: бүгдийг зэрэг татвал эхний зураг удааширна
+  const [slideCount, setSlideCount] = useState(1);
 
   useEffect(() => {
-    if (HERO_SLIDES.length <= 1) return;
+    if (slideCount <= 1) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
+      setActiveSlide((current) => (current + 1) % slideCount);
     }, HERO_SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [slideCount]);
+
+  const whatsapp = whatsappUrl();
 
   return (
-    <section className={`relative flex min-h-[88dvh] items-center overflow-hidden ${SITE_NAVBAR_OFFSET}`}>
+    <section className={`relative flex min-h-[88dvh] items-center overflow-hidden ${SITE_NAVBAR_OFFSET}`} style={{ backgroundColor: brand.forest }}>
       <div className="absolute inset-0" aria-hidden>
-        {HERO_SLIDES.map((src, index) => (
+        {HERO_SLIDES.slice(0, slideCount).map((src, index) => (
           <img
             key={src}
             src={src}
             alt=""
             {...(index === 0 ? HIGH_FETCH_PRIORITY : {})}
-            loading={index === 0 ? "eager" : "lazy"}
             decoding="async"
+            onLoad={() => setSlideCount((n) => Math.min(Math.max(n, index + 2), HERO_SLIDES.length))}
             className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
               index === activeSlide ? "opacity-100" : "opacity-0"
             }`}
@@ -88,22 +96,25 @@ function HeroSection() {
               {c.home.heroSubtitle}
             </p>
           )}
-          <p className="mt-5 text-sm leading-7 text-white/90 sm:text-base sm:leading-8">{c.home.intro}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href={paths.page("tours")}
-              className="inline-flex items-center justify-center gap-2 border px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-white/10 sm:text-sm"
-              style={{ borderColor: "rgba(255,255,255,0.7)" }}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-semibold tracking-wide transition-opacity hover:opacity-90 sm:text-base"
+              style={{ backgroundColor: brand.gold, color: brand.forestDark }}
             >
               {c.nav.exploreTours}
             </Link>
-            <Link
-              href={paths.contact()}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-90 sm:text-sm"
-              style={{ backgroundColor: brand.gold, color: brand.forestDark }}
-            >
-              {c.nav.requestTour}
-            </Link>
+            {whatsapp && (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 border px-8 py-4 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-white/10 sm:text-base"
+                style={{ borderColor: "rgba(255,255,255,0.7)" }}
+              >
+                {ASK_ON_WHATSAPP[lang]}
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -118,7 +129,7 @@ function ToursSection() {
     <section id="tours" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20" style={{ backgroundColor: brand.cream }}>
       <div className="mx-auto max-w-7xl">
         <SectionHeading title={c.home.toursTitle} />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {toursInCatalogOrder().map((tour) => (
             <TourCard key={tour.slug} tour={tour} />
           ))}
@@ -135,11 +146,14 @@ function WhySection() {
     <section className="px-4 py-16 sm:px-6 sm:py-20" style={{ backgroundColor: brand.forest }}>
       <div className="mx-auto max-w-4xl">
         <SectionHeading title={c.home.whyTitle} light />
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {c.home.whyItems.map((item) => (
-            <li key={item} className="flex items-start gap-3 text-sm text-white/90 sm:text-base">
+        <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {WHY_US.map((w) => (
+            <li key={w.title.en} className="flex items-start gap-3 text-sm text-white/80 sm:text-base">
               <Check className="mt-0.5 h-5 w-5 shrink-0" style={{ color: brand.gold }} aria-hidden />
-              <span>{item}</span>
+              <span>
+                <strong className="block font-semibold text-white">{w.title[lang]}</strong>
+                {w.text[lang]}
+              </span>
             </li>
           ))}
         </ul>
@@ -225,6 +239,19 @@ function HowItWorksSection() {
   );
 }
 
+function ReviewsSection() {
+  const { lang } = useLang();
+  if (REVIEWS.length === 0) return null;
+  return (
+    <section className="px-4 py-16 sm:px-6 sm:py-20" style={{ backgroundColor: brand.cream }}>
+      <div className="mx-auto max-w-5xl">
+        <SectionHeading title={ABOUT_COPY.reviewsTitle[lang]} />
+        <ReviewList reviews={REVIEWS} />
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: brand.cream }}>
@@ -235,6 +262,7 @@ export default function HomePage() {
         <WhySection />
         <DeparturesSection />
         <HowItWorksSection />
+        <ReviewsSection />
       </main>
       <SiteFooter />
     </div>

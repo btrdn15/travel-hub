@@ -3,12 +3,14 @@
  *
  * Шинэ зураг нэмэх: тухайн хавтсанд (birds, nomadic, Winter) хуулахад л хангалттай.
  *   - gallery-order.json-д байхгүй (шинээр нэмсэн) зургууд хамгийн ДЭЭР гарна.
+ *   - Дараа нь python3 script/optimize-images.py ажиллуулж WebP хувилбарыг үүсгэнэ.
  *   - Зургийг вэбэд тохирох хэмжээтэй (урт тал ~1600px, 1 MB-аас бага) JPG болгож хийнэ үү.
  *     40 MB-ийн эх файлууд сайтыг удаашруулна.
  *
  * Хасагдсан шувууны зургууд: attached_assets/gallery-archive/birds/ (сайтад гарахгүй).
  */
 import galleryOrder from "./gallery-order.json";
+import { preferWebp } from "./webp";
 
 export type GalleryImage = {
   src: string;
@@ -41,7 +43,7 @@ const fileName = (path: string) => path.split("/").pop() ?? path;
  * дараа нь json-д бичсэн дарааллаар (хамгийн сүүлд нэмсэн нь эхэнд).
  */
 function ordered(modules: GlobMap, known: readonly string[], altPrefix: string): GalleryImage[] {
-  const byName = new Map(Object.entries(modules).map(([path, src]) => [fileName(path), src]));
+  const byName = new Map(Object.entries(modules).map(([path, src]) => [fileName(path), preferWebp(path, src)]));
   const knownSet = new Set(known);
   const fresh = Array.from(byName.keys()).filter((n) => !knownSet.has(n)).sort();
   const names = [...fresh, ...known.filter((n) => byName.has(n))];

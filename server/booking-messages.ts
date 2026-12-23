@@ -338,7 +338,7 @@ export function buildBookingConfirmation(
     `— ${sections.bookingNo}: ${booking.bookingNumber} —`,
     "",
     `【${sections.contact}】`,
-    `${sections.phone}: ${booking.phone}`,
+    booking.phone ? `${sections.phone}: ${booking.phone}` : "",
     `${sections.email}: ${booking.email}`,
     "",
     `【${sections.tour}】`,
@@ -395,12 +395,14 @@ export function buildBookingConfirmation(
 const BILINGUAL_DIVIDER =
   "\n\n════════════════════════════════\nEnglish\n════════════════════════════════\n\n";
 
-/** Захиалагчид — иргэншлийн хэлээр, доор англи (хэрэв үндсэн хэл англи биш бол) */
+/** Захиалагчид — маягт бөглөсөн хэлээр (хуучин захиалгад иргэншлийн хэлээр), доор англи (хэрэв үндсэн хэл англи биш бол) */
 export function buildCustomerBookingEmail(booking: Booking): {
   subject: string;
   text: string;
 } {
-  const primary = emailLangFromNationality(booking.nationality);
+  const primary: Lang = booking.nationality
+    ? emailLangFromNationality(booking.nationality)
+    : (booking.lang as Lang);
   console.log(
     "[email] booking=%s nationality=%s → lang=%s",
     booking.bookingNumber,

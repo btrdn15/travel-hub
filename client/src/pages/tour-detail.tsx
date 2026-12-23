@@ -28,8 +28,7 @@ import { getTourBySlug, type LocalizedString } from "@/data/tours";
 import { localize, localizeScheduleTime } from "@/lib/localize";
 import { formatDepartureRange, formatTravelers } from "@/lib/format";
 import {
-  DEPOSIT_RATE,
-  BALANCE_RATE,
+  DEPOSIT_AMOUNT_USD,
   ESTIMATE_DISCLAIMER,
   PRICE_ON_REQUEST,
   formatUsd,
@@ -37,7 +36,9 @@ import {
   isPriced,
   resolveTourSlug,
 } from "@shared/tours-2027";
-import { CONTACT } from "@/data/website-content";
+import { ASK_ON_WHATSAPP, CONTACT, whatsappUrl } from "@/data/website-content";
+import { SITE_COPY } from "@/data/site-copy";
+import { tourHeroWebp } from "@/data/webp";
 import NotFound from "@/pages/not-found";
 
 const t = (str: LocalizedString | undefined, lang: Lang) => localize(str, lang);
@@ -98,7 +99,7 @@ const labels = {
     pricing: "Prices (USD per person)",
     travelers: "Travelers",
     perPerson: "Per person",
-    paymentTerms: `${DEPOSIT_RATE * 100}% deposit confirms an accepted booking; ${BALANCE_RATE * 100}% balance is paid after arrival in Mongolia, before tour start.`,
+    paymentTerms: `A deposit of ${formatUsd(DEPOSIT_AMOUNT_USD)} per booking confirms an accepted booking; the balance is paid after arrival in Mongolia, before tour start.`,
     termsLink: "Payment & cancellation terms",
     departures: "2027 departures",
     included: "Included",
@@ -128,7 +129,7 @@ const labels = {
     pricing: "요금 (1인당 USD)",
     travelers: "인원",
     perPerson: "1인당",
-    paymentTerms: `예약 승인 후 총 여행비의 ${DEPOSIT_RATE * 100}%를 예약금으로 납부하며, 잔금 ${BALANCE_RATE * 100}%는 몽골 도착 후 여행 시작 전에 완납합니다.`,
+    paymentTerms: `예약 승인 후 예약 1건당 예약금 ${formatUsd(DEPOSIT_AMOUNT_USD)}를 납부하며, 잔금은 몽골 도착 후 여행 시작 전에 완납합니다.`,
     termsLink: "결제 및 취소 규정",
     departures: "2027 출발 일정",
     included: "포함 사항",
@@ -158,7 +159,7 @@ const labels = {
     pricing: "Үнэ (нэг хүний USD)",
     travelers: "Хүн",
     perPerson: "Нэг хүний",
-    paymentTerms: `Захиалгыг ${DEPOSIT_RATE * 100}%-ийн урьдчилгаагаар баталгаажуулна. Үлдэгдэл ${BALANCE_RATE * 100}%-ийг Монголд ирсний дараа, аялал эхлэхээс өмнө төлнө.`,
+    paymentTerms: `Захиалга бүрийг ${formatUsd(DEPOSIT_AMOUNT_USD)}-ын урьдчилгаагаар баталгаажуулна. Үлдэгдэл төлбөрийг Монголд ирсний дараа, аялал эхлэхээс өмнө төлнө.`,
     termsLink: "Төлбөр, цуцлалтын нөхцөл",
     departures: "2027 оны аяллын огноо",
     included: "Багтсан",
@@ -188,7 +189,7 @@ const labels = {
     pricing: "料金（1名あたりUSD）",
     travelers: "人数",
     perPerson: "1名あたり",
-    paymentTerms: `予約承認後、ご旅行代金の${DEPOSIT_RATE * 100}%をデポジットとしてお支払いいただき、残金${BALANCE_RATE * 100}%はモンゴル到着後、ツアー開始前にお支払いいただきます。`,
+    paymentTerms: `予約承認後、ご予約1件につき${formatUsd(DEPOSIT_AMOUNT_USD)}のデポジットをお支払いいただき、残金はモンゴル到着後、ツアー開始前にお支払いいただきます。`,
     termsLink: "お支払い・キャンセル規定",
     departures: "2027年の出発日",
     included: "含まれるもの",
@@ -229,6 +230,7 @@ export default function TourDetailPage() {
   if (!tour || !catalog) return <NotFound />;
 
   const L = labels[lang];
+  const whatsapp = whatsappUrl();
   const priced = isPriced(catalog);
   const priceRows = priced && catalog.pricesUsd
     ? Object.entries(catalog.pricesUsd)
@@ -242,6 +244,9 @@ export default function TourDetailPage() {
     { icon: Users, label: L.groupSize, value: t(tour.overview.groupSize, lang) },
     ...(tour.overview.crew ? [{ icon: Tent, label: L.crew, value: t(tour.overview.crew, lang) }] : []),
     ...(tour.overview.route ? [{ icon: MapPin, label: L.route, value: t(tour.overview.route, lang) }] : []),
+    ...(catalog.operatingMonths
+      ? [{ icon: Calendar, label: SITE_COPY[lang].tours.filterSeason, value: catalog.tagline[lang] }]
+      : []),
     { icon: BedDouble, label: L.accommodation, value: t(tour.accommodation, lang) },
   ];
 
@@ -255,7 +260,7 @@ export default function TourDetailPage() {
             <TourHeroPicture
               src={tour.hero.image}
               srcHd={tour.hero.imageHd}
-              srcWebp={tour.hero.imageWebp}
+              srcWebp={tour.hero.imageWebp ?? tourHeroWebp(tour.slug)}
               alt={t(tour.hero.title, lang)}
               objectPosition={tour.hero.imageObjectPosition}
               objectScale={tour.hero.imageObjectScale}
@@ -466,7 +471,9 @@ export default function TourDetailPage() {
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-stone-600">{L.paymentTerms}</p>
                 <p className="mt-1 text-xs text-stone-500">{t(ESTIMATE_DISCLAIMER, lang)}</p>
-                <Link href={paths.page("faq")} className="mt-2 inline-block text-sm font-semibold text-amber-700 underline">
+                <h3 className="mt-6 font-semibold text-stone-900">{SITE_COPY[lang].faq.cancellationTitle}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-stone-600">{SITE_COPY[lang].faq.cancellation}</p>
+                <Link href={paths.page("terms")} className="mt-2 inline-block text-sm font-semibold text-amber-700 underline">
                   {L.termsLink}
                 </Link>
               </>
@@ -546,6 +553,13 @@ export default function TourDetailPage() {
                   {CONTACT.phones[0]}
                 </Button>
               </a>
+              {whatsapp && (
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                  <Button variant="outline" className="border-stone-300 px-6 text-stone-800">
+                    {ASK_ON_WHATSAPP[lang]}
+                  </Button>
+                </a>
+              )}
             </div>
             <Link href={paths.page("tours")} className="mt-8 inline-flex items-center gap-1.5 text-sm text-stone-600 hover:text-amber-700">
               <ArrowLeft className="h-4 w-4" />

@@ -16,10 +16,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Loader2, CheckCircle2 } from "lucide-react";
-import {
-  NATIONALITY_OPTIONS,
-  type NationalityId,
-} from "@shared/nationalities";
 import { formatUsd } from "@shared/tours-2027";
 
 type BookingConfig = {
@@ -60,14 +56,11 @@ type BookingSuccess = {
 const labels = {
   mn: {
     fullName: "Бүтэн нэр",
-    nationality: "Иргэншил",
-    phone: "Утасны дугаар",
-    kakaoId: "KakaoTalk ID",
     email: "Имэйл",
     tour: "Аялал сонгох",
     people: "Хүний тоо",
     travelDate: "Аялах огноо",
-    specialRequests: "Тусгай хүсэлт",
+    specialRequests: "Мессеж",
     submit: "Захиалга илгээх",
     submitting: "Илгээж байна...",
     depositEstimate: "Урьдчилгаа (тооцоолол)",
@@ -85,27 +78,23 @@ const labels = {
     deadline: "Хугацаа",
     hours: "цагийн дотор",
     selectTour: "Аялал сонгоно уу",
-    selectNationality: "Иргэншил сонгоно уу",
     newBooking: "Шинэ захиалга",
     maxPeople: "Энэ аялалд хамгийн ихдээ 5 хүн захиална",
   },
   ko: {
     fullName: "성명",
-    nationality: "국적",
-    phone: "전화번호",
-    kakaoId: "카카오톡 ID",
     email: "이메일",
     tour: "투어 선택",
     people: "인원",
     travelDate: "여행 날짜",
-    specialRequests: "특별 요청",
+    specialRequests: "메시지",
     submit: "예약 신청",
     submitting: "제출 중...",
     depositEstimate: "예약금 (예상)",
     pricingNote: "해당 투어의 가격은 이메일로 안내해 드립니다.",
     successTitle: "예약 신청이 완료되었습니다",
     successDesc:
-      "이메일과 카카오톡으로 예약금 안내를 보내 드립니다. 아래 계좌로 입금해 주세요.",
+      "이메일로 예약금 안내를 보내 드립니다. 아래 계좌로 입금해 주세요.",
     emailNotSent:
       "이메일이 자동 발송되지 않았습니다. 아래 정보를 저장하고 직접 문의해 주세요.",
     bookingNo: "예약 번호",
@@ -116,20 +105,16 @@ const labels = {
     deadline: "입금 기한",
     hours: "시간 이내",
     selectTour: "투어를 선택하세요",
-    selectNationality: "국적을 선택하세요",
     newBooking: "새 예약",
     maxPeople: "이 투어는 최대 5명까지 예약 가능합니다",
   },
   en: {
     fullName: "Full name",
-    nationality: "Nationality",
-    phone: "Phone number",
-    kakaoId: "KakaoTalk ID",
     email: "Email",
     tour: "Select tour",
     people: "Number of guests",
     travelDate: "Travel date",
-    specialRequests: "Special requests",
+    specialRequests: "Message",
     submit: "Submit booking",
     submitting: "Submitting...",
     depositEstimate: "Deposit (estimate)",
@@ -147,20 +132,16 @@ const labels = {
     deadline: "Deadline",
     hours: "hours",
     selectTour: "Select a tour",
-    selectNationality: "Select nationality",
     newBooking: "New booking",
     maxPeople: "This tour allows a maximum of 5 guests",
   },
   ja: {
     fullName: "氏名",
-    nationality: "国籍",
-    phone: "電話番号",
-    kakaoId: "KakaoTalk ID",
     email: "メールアドレス",
     tour: "ツアーを選択",
     people: "人数",
     travelDate: "旅行日",
-    specialRequests: "特別なご要望",
+    specialRequests: "メッセージ",
     submit: "予約を送信",
     submitting: "送信中...",
     depositEstimate: "予約金（目安）",
@@ -178,7 +159,6 @@ const labels = {
     deadline: "期限",
     hours: "時間以内",
     selectTour: "ツアーを選択してください",
-    selectNationality: "国籍を選択してください",
     newBooking: "新規予約",
     maxPeople: "このツアーは最大5名まで予約可能です",
   },
@@ -204,9 +184,6 @@ function peopleSuffix(lang: Lang): string {
 const formSchema = z
   .object({
     fullName: z.string().min(2),
-    nationality: z.string().min(1),
-    phone: z.string().min(5),
-    kakaoId: z.string().optional(),
     email: z.string().email(),
     tourSlug: z.string().min(1),
     numberOfPeople: z.coerce.number().int().min(1).max(20),
@@ -260,9 +237,6 @@ export function BookingForm({ defaultTourSlug, compact }: Props) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       fullName: "",
-      nationality: "",
-      phone: "",
-      kakaoId: "",
       email: "",
       tourSlug: defaultTourSlug || "",
       numberOfPeople: 2,
@@ -285,7 +259,6 @@ export function BookingForm({ defaultTourSlug, compact }: Props) {
   }, [defaultTourSlug, form]);
 
   const tourSlug = form.watch("tourSlug");
-  const nationality = form.watch("nationality");
   const numberOfPeople = form.watch("numberOfPeople");
   const selectedTour = config?.tours.find((t) => t.slug === tourSlug);
   const maxPeople = selectedTour?.maxPeople ?? 20;
@@ -368,36 +341,11 @@ export function BookingForm({ defaultTourSlug, compact }: Props) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={compact ? "space-y-4" : "space-y-5"}>
       <FormField label={L.fullName} error={errors.fullName}>
-        <Input {...register("fullName")} className={inputClass} />
+        <Input {...register("fullName")} autoComplete="name" className={inputClass} />
       </FormField>
 
-      <div className={grid}>
-        <FormField label={L.nationality} error={errors.nationality}>
-          <Select
-            value={nationality || undefined}
-            onValueChange={(v) =>
-              setValue("nationality", v as NationalityId, { shouldValidate: true })
-            }
-          >
-            <SelectTrigger className={inputClass}>
-              <SelectValue placeholder={L.selectNationality} />
-            </SelectTrigger>
-            <SelectContent>
-              {NATIONALITY_OPTIONS.map((opt) => (
-                <SelectItem key={opt.id} value={opt.id}>
-                  {opt[lang]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </FormField>
-        <FormField label={L.phone} error={errors.phone}>
-          <Input {...register("phone")} type="tel" className={inputClass} />
-        </FormField>
-      </div>
-
       <FormField label={L.email} error={errors.email}>
-        <Input {...register("email")} type="email" className={inputClass} />
+        <Input {...register("email")} type="email" autoComplete="email" className={inputClass} />
       </FormField>
 
       <FormField label={L.tour} error={errors.tourSlug}>

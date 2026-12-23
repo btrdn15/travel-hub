@@ -9,8 +9,8 @@
  */
 
 export type SiteLang = "en" | "ko" | "mn" | "ja";
-/** Сайтад нээлттэй хэлүүд. Монгол хэлийг 2026-11-26-нд хассан: /mn/… → /en/… (shared/site-routes.ts); "mn" текстүүд өгөгдөлд үлдэнэ. */
-export const SITE_LANGS: readonly SiteLang[] = ["en", "ko", "ja"] as const;
+/** Сайтад нээлттэй хэлүүд. Монгол хэлийг 2026-11-26-нд хасаад, 2026-12-23-нд захирлын хүсэлтээр буцааж нэмсэн. */
+export const SITE_LANGS: readonly SiteLang[] = ["en", "ko", "mn", "ja"] as const;
 export const DEFAULT_LANG: SiteLang = "en";
 
 export type L10n = Record<SiteLang, string>;
@@ -64,8 +64,8 @@ export type TourCatalogEntry = {
   airportTransferIncluded: boolean;
 };
 
-export const DEPOSIT_RATE = 0.3;
-export const BALANCE_RATE = 0.7;
+/** Урьдчилгаа: бүх аялалд нэг захиалгад тогтмол дүн (USD), хүний тооноос хамаарахгүй */
+export const DEPOSIT_AMOUNT_USD = 10;
 
 export const TOURS_2027: readonly TourCatalogEntry[] = [
   {
@@ -283,12 +283,12 @@ export type Quote = {
   balanceUsd: number;
 };
 
-/** Нэг хүний үнэ × хүн = нийт; 30% урьдчилгаа (бүхэл доллар), үлдэгдэл = нийт − урьдчилгаа */
+/** Нэг хүний үнэ × хүн = нийт; тогтмол урьдчилгаа, үлдэгдэл = нийт − урьдчилгаа */
 export function quote(slug: string, people: number): Quote | null {
   const perPerson = getPricePerPersonUsd(slug, people);
   if (perPerson === null) return null;
   const totalUsd = perPerson * people;
-  const depositUsd = Math.round(totalUsd * DEPOSIT_RATE);
+  const depositUsd = DEPOSIT_AMOUNT_USD;
   return {
     pricePerPersonUsd: perPerson,
     people,
