@@ -17,7 +17,7 @@ export type GalleryImage = {
   alt: string;
 };
 
-export type GalleryCategoryId = "birds" | "nomadic" | "nature" | "winter";
+export type GalleryCategoryId = "birds" | "nomadic" | "winter";
 
 type GlobMap = Record<string, string>;
 
@@ -51,10 +51,9 @@ function ordered(modules: GlobMap, known: readonly string[], altPrefix: string):
 }
 
 export const GALLERY_IMAGES: Record<GalleryCategoryId, GalleryImage[]> = {
-  birds: ordered(birdModules, galleryOrder.birds, "Шувуудын"),
+  // "Birds & Nature": 2026-12-23-нд Birds, Nature хоёрыг нэгтгэв. Байгалийн шинэ зургийг birds хавтсанд нэмнэ.
+  birds: ordered(birdModules, galleryOrder.birds, "Шувууд ба байгаль"),
   nomadic: ordered(nomadicModules, galleryOrder.nomadic, "Нүүдэлчин ахуй"),
-  // Nature хавтасны зургуудыг анхнаасаа (2026-09) харуулаагүй — хэвээр үлдээв
-  nature: [],
   winter: ordered(winterModules, galleryOrder.Winter, "Өвөл"),
 };
 

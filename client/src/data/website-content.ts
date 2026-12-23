@@ -53,9 +53,8 @@ export const websiteContent: Record<Lang, WebsiteCopy> = {
   mn: {
     galleryTitle: "Зургийн цомог",
     galleryCategories: [
-      { id: "birds", title: "Шувуудын" },
+      { id: "birds", title: "Шувууд ба байгаль" },
       { id: "nomadic", title: "Нүүдэлчин ахуй" },
-      { id: "nature", title: "Байгалийн" },
       { id: "winter", title: "Өвөл" },
     ],
     comicTitle: "Комик",
@@ -64,9 +63,8 @@ export const websiteContent: Record<Lang, WebsiteCopy> = {
   ko: {
     galleryTitle: "갤러리",
     galleryCategories: [
-      { id: "birds", title: "조류" },
+      { id: "birds", title: "조류와 자연" },
       { id: "nomadic", title: "유목민 생활" },
-      { id: "nature", title: "자연" },
       { id: "winter", title: "겨울" },
     ],
     comicTitle: "코믹",
@@ -75,9 +73,8 @@ export const websiteContent: Record<Lang, WebsiteCopy> = {
   en: {
     galleryTitle: "Gallery",
     galleryCategories: [
-      { id: "birds", title: "Birds" },
+      { id: "birds", title: "Birds & Nature" },
       { id: "nomadic", title: "Nomadic Life" },
-      { id: "nature", title: "Nature" },
       { id: "winter", title: "Winter" },
     ],
     comicTitle: "Comic",
@@ -86,9 +83,8 @@ export const websiteContent: Record<Lang, WebsiteCopy> = {
   ja: {
     galleryTitle: "ギャラリー",
     galleryCategories: [
-      { id: "birds", title: "野鳥" },
+      { id: "birds", title: "野鳥と自然" },
       { id: "nomadic", title: "遊牧生活" },
-      { id: "nature", title: "自然" },
       { id: "winter", title: "冬" },
     ],
     comicTitle: "コミック",
